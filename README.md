@@ -1,4 +1,9 @@
-<h1 align="center">Hi, I'm Anjali Chaurasiya</h1>
+<h1 align="center">
+  Hi, I'm Anjali Chaurasiya
+  <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" alt="" width="32" height="32" />
+</h1><p align="center">
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&amp;weight=600&amp;size=24&amp;duration=2800&amp;pause=1200&amp;color=3693FF&amp;center=true&amp;vCenter=true&amp;width=780&amp;height=55&amp;lines=AI+%26+Data+Science+Undergraduate%3BMachine+Learning+%26+Computer+Vision%3BGenerative+AI+%26+Trustworthy+AI%3BBuilding+AI+for+Real-World+Impact" alt="Animated introduction: AI and Data Science, Machine Learning, Computer Vision, Generative AI, and Trustworthy AI" />
+</p>
 <p align="center"><strong>AI & Data Science Undergraduate | Machine Learning · Computer Vision · Generative AI</strong></p><p align="center">
   <a href="https://github.com/AnjaliChaurasiya11">
     <img src="https://img.shields.io/badge/GitHub-AnjaliChaurasiya11-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
@@ -9,6 +14,8 @@
   <a href="mailto:anjalichaurasiya209@gmail.com">
     <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
   </a>
+</p><p align="center">
+  <img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Animated developer banner" width="760" />
 </p>About Me
 I'm pursuing a B.Tech. in Artificial Intelligence & Data Science at Gati Shakti Vishwavidyalaya, Vadodara (Class of 2027). I enjoy building practical AI systems at the intersection of research, computer vision, and intelligent automation.
 - AI engineering: LLM-powered applications, semantic retrieval, multilingual speech processing, and offline AI systems.
