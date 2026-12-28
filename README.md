@@ -1,36 +1,31 @@
 <h1 align="center">
-  Hi, I'm Anjali Chaurasiya
-  <img src="https://raw.githubusercontent.com/SP-XD/SP-XD/refs/heads/main/images/Developer.gif" width="32" height="32" alt="" />
+  <img src="./assets/space/header.png" width="100%" alt="Anjali Chaurasiya — AI &amp; Data Science Undergraduate | Machine Learning, Computer Vision and Generative AI" />
 </h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2800&pause=1200&color=3693FF&center=true&vCenter=true&width=780&height=55&lines=AI+%26+Data+Science+Undergraduate%3BMachine+Learning+%26+Computer+Vision%3BGenerative+AI+%26+Trustworthy+AI%3BBuilding+AI+for+Real-World+Impact" alt="Animated introduction" />
-</p>
-
-<p align="center">
-  <strong>AI & Data Science Undergraduate | Machine Learning · Computer Vision · Generative AI</strong>
+  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2800&pause=1200&color=69D9F1&center=true&vCenter=true&width=780&height=55&lines=AI+%26+Data+Science+Undergraduate%3BMachine+Learning+%26+Computer+Vision%3BGenerative+AI+%26+Trustworthy+AI%3BBuilding+AI+for+Real-World+Impact" alt="Animated introduction" />
 </p>
 
 <!-- Social Links -->
 
 <p align="center">
   <a href="https://github.com/AnjaliChaurasiya11">
-    <img src="https://img.shields.io/badge/GitHub-AnjaliChaurasiya11-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+    <img src="https://img.shields.io/badge/GitHub-AnjaliChaurasiya11-152847?style=flat-square&logo=github&logoColor=76E5FF" alt="GitHub" />
   </a>
   <a href="https://www.linkedin.com/in/anjali-gsv/">
-    <img src="https://img.shields.io/badge/LinkedIn-Anjali_Chaurasiya-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Anjali_Chaurasiya-152847?style=flat-square&logo=linkedin&logoColor=76E5FF" alt="LinkedIn" />
   </a>
   <a href="mailto:anjalichaurasiya209@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-Contact_Me-152847?style=flat-square&logo=gmail&logoColor=76E5FF" alt="Email" />
   </a>
 </p>
 
 <!-- Personalized Cyberpunk Banner -->
 
 <p align="center">
-  <img src="./assets/anjali-ai-lab.gif"
+  <img src="./assets/space/anjali-space-lab.gif"
        alt="Anjali's cozy cyberpunk AI research lab animation"
-       width="760" />
+       width="100%" />
 </p>
 
 <!-- Animated Chibi About Card -->
@@ -41,158 +36,68 @@
        alt="Animated About card with blinking, waving, and walking chibi Anjali Chaurasiya: AI and Data Science undergraduate at Gati Shakti Vishwavidyalaya, Class of 2027. Building intelligent systems in computer vision and generative AI. Currently exploring MLOps and trustworthy AI." />
 </p>
 
-<!-- Professional Experience -->
+<!-- Experiences -->
 
-<h2>Selected Experience</h2>
+<h2>Experiences</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Organization</th>
-      <th>Focus</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Indian Air Force – UDAAN</strong></td>
-      <td>
-        AI internship: contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake.
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Indian Railways – Vadodara Division</strong></td>
-      <td>
-        Computer vision internship: YOLOv8x and ROI-based railway crowd congestion monitoring.
-      </td>
-    </tr>
-  </tbody>
-</table>
+<p align="center">
+  <img src="./assets/space/experience-udaan.png" width="100%" alt="Indian Air Force — UDAAN — AI INTERNSHIP. Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake. Technologies: LLMs, Semantic retrieval, Multilingual speech" />
+</p>
 
-<!-- Featured Projects -->
+<p align="center">
+  <img src="./assets/space/experience-railways.png" width="100%" alt="Indian Railways — Vadodara Division — COMPUTER VISION INTERNSHIP. YOLOv8x and ROI-based railway crowd congestion monitoring. Technologies: YOLOv8x, OpenCV, Real-time monitoring" />
+</p>
+
+<!-- Projects -->
 
 <h2>Featured Projects</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Project</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET">
-          <strong>CrowdVision – P2PNet</strong>
-        </a>
-      </td>
-      <td>
-        Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://github.com/AnjaliChaurasiya11/speaker-identification">
-          <strong>VoiceID – Speaker Identification</strong>
-        </a>
-      </td>
-      <td>
-        Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://github.com/AnjaliChaurasiya11/AI-HELP-DESK">
-          <strong>AI Help Desk</strong>
-        </a>
-      </td>
-      <td>
-        Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. A collaborative project.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>Federated Learning & Machine Unlearning</strong>
-      </td>
-      <td>
-        Evaluated FedAvg, non-IID training, robustness against adversarial clients, and NegGrad+ on Fashion-MNIST.
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Railway Accident Analysis</strong></td>
-      <td>
-        Analyzed historical railway accident data to identify severity patterns and operational risks.
-      </td>
-    </tr>
-  </tbody>
-</table>
+<p align="center">
+  <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET">
+    <img src="./assets/space/project-crowdvision.png" width="100%" alt="CrowdVision — P2PNet — COMPUTER VISION. Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline. Technologies: P2PNet, PyTorch, Crowd counting" />
+  </a>
+</p>
 
-<!-- Technical Skills -->
+<p align="center">
+  <a href="https://github.com/AnjaliChaurasiya11/speaker-identification">
+    <img src="./assets/space/project-voiceid.png" width="100%" alt="VoiceID — Speaker Identification — SPEECH AI. Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit. Technologies: SpeechBrain, ECAPA-TDNN, Streamlit" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/AnjaliChaurasiya11/AI-HELP-DESK">
+    <img src="./assets/space/project-helpdesk.png" width="100%" alt="AI Help Desk — GENERATIVE AI  ·  COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="./assets/space/project-trustworthy.png" width="100%" alt="Federated Learning &amp; Machine Unlearning — TRUSTWORTHY AI. Evaluated FedAvg, non-IID training, robustness against adversarial clients, and NegGrad+ on Fashion-MNIST. Technologies: FedAvg, NegGrad+, Fashion-MNIST" />
+</p>
+
+<p align="center">
+  <img src="./assets/space/project-railway-analytics.png" width="100%" alt="Railway Accident Analysis — DATA SCIENCE. Analyzed historical railway accident data to identify severity patterns and operational risks. Technologies: Railway safety, Exploratory analysis, Risk patterns" />
+</p>
 
 <h2>Technical Toolkit</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Area</th>
-      <th>Technologies</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Programming & Data</strong></td>
-      <td>Python, SQL, Java, C, NumPy, Pandas</td>
-    </tr>
-    <tr>
-      <td><strong>ML & Deep Learning</strong></td>
-      <td>PyTorch, TensorFlow, Scikit-learn</td>
-    </tr>
-    <tr>
-      <td><strong>Computer Vision</strong></td>
-      <td>OpenCV, YOLOv8, P2PNet</td>
-    </tr>
-    <tr>
-      <td><strong>Generative AI & Speech</strong></td>
-      <td>LLMs, vector embeddings, vLLM, Faster-Whisper, SpeechBrain</td>
-    </tr>
-    <tr>
-      <td><strong>Deployment & Databases</strong></td>
-      <td>FastAPI, Streamlit, REST APIs, Docker Compose, PostgreSQL, pgvector, Git & GitHub</td>
-    </tr>
-  </tbody>
-</table>
+<p align="center">
+  <img src="./assets/space/toolkit.png" width="100%" alt="Programming &amp; Data: Python, SQL, Java, C, NumPy, Pandas. ML &amp; Deep Learning: PyTorch, TensorFlow, Scikit-learn. Computer Vision: OpenCV, YOLOv8, P2PNet. Generative AI &amp; Speech: LLMs, vector embeddings, vLLM, Faster-Whisper, SpeechBrain. Deployment &amp; Databases: FastAPI, Streamlit, REST APIs, Docker Compose, PostgreSQL, pgvector, Git &amp; GitHub." />
+</p>
 
-<!-- Achievements -->
+<h2>Research &amp; Recognition</h2>
 
-<h2>Research & Recognition</h2>
+<p align="center">
+  <img src="./assets/space/recognition.png" width="100%" alt="IEEE GSCon 2027, NIT Surat: co-author of an accepted research paper on real-time railway crowd counting using P2PNet. NLDS ULIP Logistics Hackathon 2.0: Runner-up. NVIDIA DLI certifications: Fundamentals of Deep Learning, Computer Vision for Industrial Inspection, Applications of AI for Predictive Maintenance." />
+</p>
 
-<ul>
-  <li>
-    <strong>IEEE GSCon 2027, NIT Surat:</strong>
-    Co-author of an accepted research paper on real-time railway crowd counting using P2PNet.
-  </li>
-  <li>
-    <strong>NLDS ULIP Logistics Hackathon 2.0:</strong>
-    Runner-up.
-  </li>
-  <li>
-    <strong>NVIDIA DLI Certifications:</strong>
-    <ul>
-      <li>Fundamentals of Deep Learning</li>
-      <li>Computer Vision for Industrial Inspection</li>
-      <li>Applications of AI for Predictive Maintenance</li>
-    </ul>
-  </li>
-</ul>
-
-<!-- Animated Contribution Space Shooter -->
+<!-- Animated Contribution Space Station Expedition -->
 
 <h2>GitHub Activity</h2>
 
 <p align="center">
-  <img src="./assets/contribution-shooter.svg"
+  <img src="./assets/contribution-expedition.svg"
        width="100%"
-       alt="Animated space-shooter visualization of my last 12 months of GitHub contributions, refreshed daily." />
+       alt="Animated space-station expedition of my last 12 months of actual GitHub contributions: each monthly station shows the contribution count and active days, with a spacecraft docking along the chronological route. Refreshed daily." />
 </p>
 
 <!-- GitHub Statistics -->
