@@ -2,9 +2,9 @@
   "username": "AnjaliChaurasiya11",
   "from": "2025-12-28",
   "to": "2026-12-28",
-  "source": "GitHub live profile contribution calendar",
-  "total": 170,
-  "active_days": 14,
+  "source": "GitHub GraphQL contribution calendar",
+  "total": 171,
+  "active_days": 15,
   "days": [
     {
       "date": "2025-12-28",
@@ -513,7 +513,7 @@
     },
     {
       "date": "2026-04-08",
-      "count": 3,
+      "count": 2,
       "level": 1
     },
     {
@@ -543,12 +543,12 @@
     },
     {
       "date": "2026-04-14",
-      "count": 0,
-      "level": 0
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-04-15",
-      "count": 3,
+      "count": 2,
       "level": 1
     },
     {
@@ -1413,8 +1413,8 @@
     },
     {
       "date": "2026-10-05",
-      "count": 2,
-      "level": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-10-06",
@@ -1638,12 +1638,12 @@
     },
     {
       "date": "2026-11-19",
-      "count": 0,
-      "level": 0
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-11-20",
-      "count": 2,
+      "count": 1,
       "level": 1
     },
     {
@@ -1833,8 +1833,8 @@
     },
     {
       "date": "2026-12-28",
-      "count": 7,
-      "level": 2
+      "count": 11,
+      "level": 3
     }
   ]
 }
