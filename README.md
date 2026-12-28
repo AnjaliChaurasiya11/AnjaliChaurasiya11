@@ -38,7 +38,7 @@
 <p align="center">
   <img src="./assets/anjali-about-card.gif"
        width="100%"
-       alt="Animated About card with waving chibi Anjali Chaurasiya: AI and Data Science undergraduate at Gati Shakti Vishwavidyalaya, Class of 2027. Building intelligent systems in computer vision and generative AI. Currently exploring MLOps and trustworthy AI." />
+       alt="Animated About card with blinking, waving, and walking chibi Anjali Chaurasiya: AI and Data Science undergraduate at Gati Shakti Vishwavidyalaya, Class of 2027. Building intelligent systems in computer vision and generative AI. Currently exploring MLOps and trustworthy AI." />
 </p>
 
 <!-- Professional Experience -->
