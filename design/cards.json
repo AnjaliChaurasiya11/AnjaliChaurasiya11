@@ -1,0 +1,68 @@
+[
+  {
+    "file": "experience-udaan",
+    "title": "Indian Air Force — UDAAN",
+    "kind": "flight",
+    "accent": "#78deff",
+    "label": "AI INTERNSHIP",
+    "desc": "Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake.",
+    "stack": "LLMs  /  Semantic retrieval  /  Multilingual speech"
+  },
+  {
+    "file": "experience-railways",
+    "title": "Indian Railways — Vadodara Division",
+    "kind": "rail",
+    "accent": "#81ead6",
+    "label": "COMPUTER VISION INTERNSHIP",
+    "desc": "YOLOv8x and ROI-based railway crowd congestion monitoring.",
+    "stack": "YOLOv8x  /  OpenCV  /  Real-time monitoring"
+  },
+  {
+    "file": "project-crowdvision",
+    "title": "CrowdVision — P2PNet",
+    "kind": "vision",
+    "accent": "#79deff",
+    "label": "COMPUTER VISION",
+    "desc": "Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline.",
+    "stack": "P2PNet  /  PyTorch  /  Crowd counting",
+    "link": "https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET"
+  },
+  {
+    "file": "project-voiceid",
+    "title": "VoiceID — Speaker Identification",
+    "kind": "voice",
+    "accent": "#bbacff",
+    "label": "SPEECH AI",
+    "desc": "Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit.",
+    "stack": "SpeechBrain  /  ECAPA-TDNN  /  Streamlit",
+    "link": "https://github.com/AnjaliChaurasiya11/speaker-identification"
+  },
+  {
+    "file": "project-helpdesk",
+    "title": "AI Help Desk",
+    "kind": "chat",
+    "accent": "#83f0c9",
+    "label": "GENERATIVE AI  ·  COLLABORATIVE",
+    "desc": "Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification.",
+    "stack": "LLMs  /  Retrieval  /  Ticket classification",
+    "link": "https://github.com/AnjaliChaurasiya11/AI-HELP-DESK"
+  },
+  {
+    "file": "project-trustworthy",
+    "title": "Federated Learning & Machine Unlearning",
+    "kind": "nodes",
+    "accent": "#d0afff",
+    "label": "TRUSTWORTHY AI",
+    "desc": "Evaluated FedAvg, non-IID training, robustness against adversarial clients, and NegGrad+ on Fashion-MNIST.",
+    "stack": "FedAvg  /  NegGrad+  /  Fashion-MNIST"
+  },
+  {
+    "file": "project-railway-analytics",
+    "title": "Railway Accident Analysis",
+    "kind": "analytics",
+    "accent": "#ffd28c",
+    "label": "DATA SCIENCE",
+    "desc": "Analyzed historical railway accident data to identify severity patterns and operational risks.",
+    "stack": "Railway safety  /  Exploratory analysis  /  Risk patterns"
+  }
+]
