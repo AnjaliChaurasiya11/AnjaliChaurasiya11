@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="319" viewBox="0 0 1120 319"><defs>
+      <linearGradient id="space-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop stop-color="#07101f"/><stop offset=".56" stop-color="#111a33"/><stop offset="1" stop-color="#0a1020"/>
+      </linearGradient>
+      <radialGradient id="space-nebula" cx="83%" cy="34%" r="68%">
+        <stop stop-color="#564090" stop-opacity=".27"/><stop offset=".55" stop-color="#235b91" stop-opacity=".13"/><stop offset="1" stop-color="#081120" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="space-teal" cx="0%" cy="100%" r="60%">
+        <stop stop-color="#136c85" stop-opacity=".16"/><stop offset="1" stop-color="#101426" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="space-clip"><rect x="1" y="1" width="1118" height="317" rx="17"/></clipPath>
+    </defs><rect width="1120" height="319" rx="18" fill="#080f1b"/>
+    <g clip-path="url(#space-clip)">
+      <rect x="1" y="1" width="1118" height="317" fill="url(#space-bg)"/>
+      <rect x="1" y="1" width="1118" height="317" fill="url(#space-nebula)"/>
+      <rect x="1" y="1" width="1118" height="317" fill="url(#space-teal)"/>
+<circle cx="43" cy="26" r="1.5" fill="#ddc4ff" opacity="0.349"/>
+<circle cx="548" cy="156" r="1.1" fill="#d2e9ff" opacity="0.092"/>
+<circle cx="987" cy="288" r="1.1" fill="#ddc4ff" opacity="0.394"/>
+<circle cx="1024" cy="153" r="1.5" fill="#95c9ff" opacity="0.185"/>
+<circle cx="110" cy="251" r="0.9" fill="#ddc4ff" opacity="0.301"/>
+<circle cx="548" cy="103" r="0.6" fill="#ddc4ff" opacity="0.117"/>
+<circle cx="192" cy="189" r="0.6" fill="#ddc4ff" opacity="0.190"/>
+<circle cx="919" cy="295" r="0.9" fill="#95c9ff" opacity="0.074"/>
+<circle cx="747" cy="217" r="0.9" fill="#95c9ff" opacity="0.075"/>
+<circle cx="82" cy="234" r="0.7" fill="#d2e9ff" opacity="0.127"/>
+<circle cx="116" cy="141" r="1.1" fill="#95c9ff" opacity="0.163"/>
+<circle cx="411" cy="294" r="0.7" fill="#ddc4ff" opacity="0.143"/>
+<circle cx="696" cy="280" r="0.9" fill="#d2e9ff" opacity="0.174"/>
+<circle cx="628" cy="56" r="0.9" fill="#d2e9ff" opacity="0.135"/>
+<circle cx="1038" cy="155" r="1.5" fill="#d2e9ff" opacity="0.389"/>
+<circle cx="664" cy="248" r="1.1" fill="#ddc4ff" opacity="0.133"/>
+<circle cx="838" cy="176" r="0.7" fill="#d2e9ff" opacity="0.170"/>
+<circle cx="834" cy="279" r="0.7" fill="#95c9ff" opacity="0.188"/>
+<circle cx="480" cy="158" r="0.6" fill="#d2e9ff" opacity="0.178"/>
+<circle cx="1077" cy="67" r="0.7" fill="#95c9ff" opacity="0.128"/>
+<circle cx="823" cy="253" r="1.5" fill="#d2e9ff" opacity="0.188"/>
+<circle cx="103" cy="81" r="1.1" fill="#ddc4ff" opacity="0.182"/>
+<circle cx="661" cy="55" r="0.9" fill="#ddc4ff" opacity="0.157"/>
+<circle cx="735" cy="216" r="0.6" fill="#d2e9ff" opacity="0.182"/>
+<circle cx="142" cy="243" r="1.1" fill="#d2e9ff" opacity="0.361"/>
+<circle cx="437" cy="257" r="1.5" fill="#d2e9ff" opacity="0.112"/>
+<circle cx="492" cy="71" r="0.9" fill="#95c9ff" opacity="0.193"/>
+<circle cx="119" cy="118" r="0.6" fill="#95c9ff" opacity="0.141"/>
+<circle cx="764" cy="48" r="0.7" fill="#ddc4ff" opacity="0.162"/>
+<circle cx="1082" cy="109" r="1.5" fill="#ddc4ff" opacity="0.313"/>
+<circle cx="724" cy="275" r="1.5" fill="#ddc4ff" opacity="0.060"/>
+<circle cx="134" cy="76" r="0.9" fill="#ddc4ff" opacity="0.165"/>
+<circle cx="257" cy="144" r="0.7" fill="#ddc4ff" opacity="0.142"/>
+<circle cx="239" cy="8" r="0.9" fill="#95c9ff" opacity="0.188"/>
+<circle cx="714" cy="172" r="1.5" fill="#ddc4ff" opacity="0.143"/>
+<circle cx="514" cy="161" r="0.9" fill="#d2e9ff" opacity="0.157"/>
+<circle cx="360" cy="106" r="0.7" fill="#d2e9ff" opacity="0.106"/>
+<circle cx="537" cy="270" r="0.7" fill="#d2e9ff" opacity="0.157"/>
+<circle cx="190" cy="235" r="0.9" fill="#d2e9ff" opacity="0.185"/>
+<circle cx="991" cy="179" r="1.5" fill="#ddc4ff" opacity="0.268"/>
+<circle cx="606" cy="289" r="0.6" fill="#ddc4ff" opacity="0.180"/>
+<circle cx="431" cy="35" r="0.9" fill="#ddc4ff" opacity="0.103"/>
+<circle cx="98" cy="156" r="1.5" fill="#95c9ff" opacity="0.282"/>
+<circle cx="849" cy="290" r="0.7" fill="#ddc4ff" opacity="0.066"/>
+<circle cx="213" cy="117" r="1.5" fill="#ddc4ff" opacity="0.091"/>
+<circle cx="760" cy="92" r="0.7" fill="#ddc4ff" opacity="0.102"/>
+<circle cx="64" cy="137" r="0.9" fill="#ddc4ff" opacity="0.339"/>
+<circle cx="342" cy="230" r="0.7" fill="#d2e9ff" opacity="0.187"/>
+<circle cx="256" cy="228" r="0.7" fill="#d2e9ff" opacity="0.158"/>
+<circle cx="1011" cy="55" r="0.7" fill="#95c9ff" opacity="0.325"/>
+<circle cx="862" cy="45" r="0.9" fill="#95c9ff" opacity="0.076"/>
+<circle cx="897" cy="74" r="1.1" fill="#d2e9ff" opacity="0.133"/>
+<circle cx="486" cy="128" r="0.9" fill="#95c9ff" opacity="0.076"/>
+<circle cx="944" cy="42" r="1.1" fill="#95c9ff" opacity="0.185"/>
+<circle cx="642" cy="131" r="0.7" fill="#95c9ff" opacity="0.147"/>
+<circle cx="336" cy="203" r="0.7" fill="#95c9ff" opacity="0.177"/>
+<circle cx="137" cy="63" r="1.5" fill="#95c9ff" opacity="0.403"/>
+<circle cx="284" cy="75" r="0.6" fill="#d2e9ff" opacity="0.176"/>
+<circle cx="642" cy="210" r="0.7" fill="#ddc4ff" opacity="0.089"/>
+<circle cx="617" cy="16" r="0.9" fill="#d2e9ff" opacity="0.127"/>
+<circle cx="716" cy="9" r="0.6" fill="#d2e9ff" opacity="0.077"/>
+<circle cx="702" cy="63" r="1.5" fill="#ddc4ff" opacity="0.141"/>
+<circle cx="879" cy="134" r="0.9" fill="#95c9ff" opacity="0.162"/>
+<circle cx="343" cy="169" r="0.7" fill="#ddc4ff" opacity="0.070"/>
+<circle cx="801" cy="214" r="1.5" fill="#d2e9ff" opacity="0.103"/>
+<circle cx="793" cy="243" r="1.1" fill="#95c9ff" opacity="0.076"/>
+<circle cx="357" cy="259" r="0.6" fill="#95c9ff" opacity="0.121"/>
+<circle cx="354" cy="110" r="1.1" fill="#95c9ff" opacity="0.182"/>
+<circle cx="948" cy="51" r="0.7" fill="#ddc4ff" opacity="0.059"/>
+<circle cx="59" cy="118" r="1.5" fill="#95c9ff" opacity="0.397"/>
+<circle cx="667" cy="81" r="0.6" fill="#d2e9ff" opacity="0.113"/>
+<circle cx="652" cy="308" r="0.7" fill="#d2e9ff" opacity="0.100"/>
+<circle cx="727" cy="283" r="0.6" fill="#ddc4ff" opacity="0.092"/>
+<circle cx="1103" cy="245" r="0.6" fill="#95c9ff" opacity="0.291"/>
+<circle cx="1048" cy="96" r="0.7" fill="#d2e9ff" opacity="0.217"/>
+<circle cx="561" cy="286" r="0.9" fill="#d2e9ff" opacity="0.103"/>
+<circle cx="337" cy="65" r="0.9" fill="#ddc4ff" opacity="0.073"/>
+<circle cx="561" cy="45" r="1.5" fill="#ddc4ff" opacity="0.177"/>
+<circle cx="999" cy="57" r="0.7" fill="#ddc4ff" opacity="0.142"/>
+<g stroke="#ffd28c" fill="none" opacity=".12"><ellipse cx="1081" cy="134.0" rx="213" ry="111.6" transform="rotate(-26 1081 134.0)"/><ellipse cx="1100" cy="156.3" rx="291" ry="156.3" transform="rotate(-26 1100 156.3)"/></g>
+</g><rect x="1" y="1" width="1118" height="317" rx="17" fill="none" stroke="#30466e" stroke-width="1.5"/>
+      <path d="M20 27V20Q20 13 27 13H53 M1067 306H1093Q1100 306 1100 299V292" fill="none" stroke="#ffd28c" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g transform="translate(84 103)"><circle r="59" fill="#0a1529" stroke="#ffd28c" stroke-opacity=".34" stroke-width="1.3"/>
+    <circle r="49" fill="none" stroke="#ffd28c" stroke-dasharray="2 9" opacity=".55"/>
+    <path d="M-57 0A57 57 0 0 1 0 -57 M57 0A57 57 0 0 1 0 57" stroke="#ffd28c" stroke-width="2.4" fill="none" opacity=".8"/>
+    <circle cx="0" cy="-57" r="3.1" fill="#ffd28c"/><circle cx="57" cy="0" r="3.1" fill="#ffd28c"/>
+    <g fill="none" stroke="#ffd28c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-29 -27V28H32"/><rect x="-18" y="7" width="9" height="15" rx="1"/><rect x="-3" y="-4" width="9" height="26" rx="1"/><rect x="12" y="-18" width="9" height="40" rx="1"/><path d="M-17 -2L-3 -15L2 -10L21 -29M9 -29H21V-17"/></g></g><text x="174" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#edf5ff">IEEE GSCon 2027, NIT Surat</text><text x="174" y="67" font-family="DejaVu Sans, Arial, sans-serif" font-size="18.5" font-weight="400" text-anchor="start" fill="#b7c9e1">Co-author of an accepted research paper on real-time railway crowd counting using P2PNet.</text><text x="174" y="113" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#edf5ff">NLDS ULIP Logistics Hackathon 2.0</text><text x="174" y="142" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="500" text-anchor="start" fill="#ffd28c">Runner-up</text><path d="M32 170H1088" stroke="#34496e"/><text x="42" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" fill="#edf5ff">NVIDIA DLI Certifications</text><text x="44" y="239" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#b7c9e1">•  Fundamentals of Deep Learning</text><text x="44" y="267" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#b7c9e1">•  Computer Vision for Industrial Inspection</text><text x="44" y="295" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#b7c9e1">•  Applications of AI for Predictive Maintenance</text></svg>

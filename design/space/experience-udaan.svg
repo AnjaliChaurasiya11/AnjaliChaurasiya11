@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="180" viewBox="0 0 1120 180"><defs>
+      <linearGradient id="space-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop stop-color="#07101f"/><stop offset=".56" stop-color="#111a33"/><stop offset="1" stop-color="#0a1020"/>
+      </linearGradient>
+      <radialGradient id="space-nebula" cx="83%" cy="34%" r="68%">
+        <stop stop-color="#564090" stop-opacity=".27"/><stop offset=".55" stop-color="#235b91" stop-opacity=".13"/><stop offset="1" stop-color="#081120" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="space-teal" cx="0%" cy="100%" r="60%">
+        <stop stop-color="#136c85" stop-opacity=".16"/><stop offset="1" stop-color="#101426" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="space-clip"><rect x="1" y="1" width="1118" height="178" rx="17"/></clipPath>
+    </defs><rect width="1120" height="180" rx="18" fill="#080f1b"/>
+    <g clip-path="url(#space-clip)">
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-bg)"/>
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-nebula)"/>
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-teal)"/>
+<circle cx="154" cy="44" r="0.6" fill="#d2e9ff" opacity="0.418"/>
+<circle cx="1097" cy="145" r="1.1" fill="#ddc4ff" opacity="0.303"/>
+<circle cx="1016" cy="33" r="0.7" fill="#95c9ff" opacity="0.132"/>
+<circle cx="900" cy="143" r="0.6" fill="#d2e9ff" opacity="0.087"/>
+<circle cx="780" cy="153" r="0.7" fill="#95c9ff" opacity="0.139"/>
+<circle cx="536" cy="81" r="1.5" fill="#d2e9ff" opacity="0.150"/>
+<circle cx="418" cy="83" r="1.5" fill="#d2e9ff" opacity="0.183"/>
+<circle cx="209" cy="80" r="1.1" fill="#d2e9ff" opacity="0.100"/>
+<circle cx="224" cy="77" r="1.5" fill="#ddc4ff" opacity="0.060"/>
+<circle cx="693" cy="31" r="1.5" fill="#d2e9ff" opacity="0.073"/>
+<circle cx="106" cy="165" r="0.7" fill="#ddc4ff" opacity="0.166"/>
+<circle cx="88" cy="124" r="0.6" fill="#ddc4ff" opacity="0.291"/>
+<circle cx="1059" cy="56" r="1.1" fill="#ddc4ff" opacity="0.448"/>
+<circle cx="410" cy="124" r="0.9" fill="#95c9ff" opacity="0.102"/>
+<circle cx="350" cy="26" r="0.9" fill="#95c9ff" opacity="0.116"/>
+<circle cx="870" cy="124" r="1.1" fill="#95c9ff" opacity="0.185"/>
+<circle cx="968" cy="12" r="0.9" fill="#d2e9ff" opacity="0.134"/>
+<circle cx="861" cy="61" r="0.6" fill="#d2e9ff" opacity="0.179"/>
+<circle cx="764" cy="100" r="0.7" fill="#d2e9ff" opacity="0.115"/>
+<circle cx="888" cy="128" r="0.6" fill="#95c9ff" opacity="0.087"/>
+<circle cx="400" cy="91" r="0.6" fill="#95c9ff" opacity="0.185"/>
+<circle cx="964" cy="96" r="1.1" fill="#ddc4ff" opacity="0.262"/>
+<circle cx="572" cy="110" r="0.6" fill="#d2e9ff" opacity="0.103"/>
+<circle cx="197" cy="86" r="1.5" fill="#95c9ff" opacity="0.078"/>
+<circle cx="700" cy="33" r="0.6" fill="#ddc4ff" opacity="0.157"/>
+<circle cx="936" cy="153" r="1.1" fill="#95c9ff" opacity="0.066"/>
+<circle cx="197" cy="25" r="1.1" fill="#95c9ff" opacity="0.103"/>
+<circle cx="940" cy="144" r="0.7" fill="#95c9ff" opacity="0.150"/>
+<circle cx="27" cy="112" r="1.1" fill="#95c9ff" opacity="0.345"/>
+<circle cx="157" cy="68" r="1.1" fill="#ddc4ff" opacity="0.172"/>
+<circle cx="766" cy="107" r="0.7" fill="#d2e9ff" opacity="0.077"/>
+<circle cx="840" cy="108" r="0.9" fill="#d2e9ff" opacity="0.191"/>
+<circle cx="335" cy="29" r="0.6" fill="#d2e9ff" opacity="0.140"/>
+<circle cx="567" cy="163" r="1.1" fill="#ddc4ff" opacity="0.137"/>
+<circle cx="115" cy="108" r="1.1" fill="#ddc4ff" opacity="0.188"/>
+<circle cx="737" cy="44" r="0.6" fill="#95c9ff" opacity="0.154"/>
+<circle cx="415" cy="10" r="0.7" fill="#d2e9ff" opacity="0.068"/>
+<circle cx="524" cy="43" r="1.1" fill="#d2e9ff" opacity="0.096"/>
+<circle cx="606" cy="63" r="0.9" fill="#95c9ff" opacity="0.077"/>
+<circle cx="66" cy="117" r="0.7" fill="#d2e9ff" opacity="0.395"/>
+<circle cx="758" cy="116" r="0.7" fill="#ddc4ff" opacity="0.075"/>
+<circle cx="762" cy="152" r="0.6" fill="#ddc4ff" opacity="0.079"/>
+<circle cx="534" cy="92" r="1.5" fill="#ddc4ff" opacity="0.192"/>
+<circle cx="517" cy="93" r="0.9" fill="#ddc4ff" opacity="0.173"/>
+<g stroke="#78deff" fill="none" opacity=".12"><ellipse cx="1081" cy="75.6" rx="213" ry="63.0" transform="rotate(-26 1081 75.6)"/><ellipse cx="1100" cy="88.2" rx="291" ry="88.2" transform="rotate(-26 1100 88.2)"/></g>
+</g><rect x="1" y="1" width="1118" height="178" rx="17" fill="none" stroke="#30466e" stroke-width="1.5"/>
+      <path d="M20 27V20Q20 13 27 13H53 M1067 167H1093Q1100 167 1100 160V153" fill="none" stroke="#78deff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g transform="translate(81 91)"><circle r="59" fill="#0a1529" stroke="#78deff" stroke-opacity=".34" stroke-width="1.3"/>
+    <circle r="49" fill="none" stroke="#78deff" stroke-dasharray="2 9" opacity=".55"/>
+    <path d="M-57 0A57 57 0 0 1 0 -57 M57 0A57 57 0 0 1 0 57" stroke="#78deff" stroke-width="2.4" fill="none" opacity=".8"/>
+    <circle cx="0" cy="-57" r="3.1" fill="#78deff"/><circle cx="57" cy="0" r="3.1" fill="#78deff"/>
+    <g fill="none" stroke="#78deff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M-32 13L0 -30L32 13L16 9L10 25H-10L-16 9Z"/><path d="M-19 27L0 34L19 27 M0 -13V17"/></g></g><path d="M160 31V153" stroke="#78deff" stroke-opacity=".26" stroke-width="1"/><text x="188" y="30" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" text-anchor="start" fill="#78deff">AI INTERNSHIP</text><text x="188" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#edf5ff">Indian Air Force — UDAAN</text><text x="188" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="start" fill="#b7c9e1">Contributed to an offline, multilingual AI help desk with semantic retrieval and voice</text><text x="188" y="123" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="start" fill="#b7c9e1">intake.</text><text x="188" y="156" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="400" text-anchor="start" fill="#78deff">LLMs  /  Semantic retrieval  /  Multilingual speech</text></svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="180" viewBox="0 0 1120 180"><defs>
+      <linearGradient id="space-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop stop-color="#07101f"/><stop offset=".56" stop-color="#111a33"/><stop offset="1" stop-color="#0a1020"/>
+      </linearGradient>
+      <radialGradient id="space-nebula" cx="83%" cy="34%" r="68%">
+        <stop stop-color="#564090" stop-opacity=".27"/><stop offset=".55" stop-color="#235b91" stop-opacity=".13"/><stop offset="1" stop-color="#081120" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="space-teal" cx="0%" cy="100%" r="60%">
+        <stop stop-color="#136c85" stop-opacity=".16"/><stop offset="1" stop-color="#101426" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="space-clip"><rect x="1" y="1" width="1118" height="178" rx="17"/></clipPath>
+    </defs><rect width="1120" height="180" rx="18" fill="#080f1b"/>
+    <g clip-path="url(#space-clip)">
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-bg)"/>
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-nebula)"/>
+      <rect x="1" y="1" width="1118" height="178" fill="url(#space-teal)"/>
+<circle cx="241" cy="89" r="0.6" fill="#d2e9ff" opacity="0.129"/>
+<circle cx="892" cy="145" r="0.9" fill="#d2e9ff" opacity="0.060"/>
+<circle cx="117" cy="160" r="1.1" fill="#d2e9ff" opacity="0.146"/>
+<circle cx="715" cy="88" r="0.6" fill="#d2e9ff" opacity="0.065"/>
+<circle cx="829" cy="170" r="0.6" fill="#ddc4ff" opacity="0.138"/>
+<circle cx="1109" cy="67" r="0.9" fill="#95c9ff" opacity="0.265"/>
+<circle cx="856" cy="67" r="1.5" fill="#95c9ff" opacity="0.080"/>
+<circle cx="729" cy="49" r="1.1" fill="#ddc4ff" opacity="0.090"/>
+<circle cx="971" cy="8" r="1.1" fill="#ddc4ff" opacity="0.382"/>
+<circle cx="848" cy="71" r="0.9" fill="#ddc4ff" opacity="0.186"/>
+<circle cx="828" cy="166" r="1.5" fill="#d2e9ff" opacity="0.167"/>
+<circle cx="521" cy="52" r="0.7" fill="#95c9ff" opacity="0.175"/>
+<circle cx="317" cy="60" r="0.6" fill="#d2e9ff" opacity="0.063"/>
+<circle cx="760" cy="162" r="0.9" fill="#95c9ff" opacity="0.110"/>
+<circle cx="183" cy="161" r="0.7" fill="#d2e9ff" opacity="0.156"/>
+<circle cx="639" cy="11" r="0.9" fill="#95c9ff" opacity="0.148"/>
+<circle cx="726" cy="74" r="1.1" fill="#ddc4ff" opacity="0.118"/>
+<circle cx="923" cy="139" r="1.1" fill="#ddc4ff" opacity="0.117"/>
+<circle cx="354" cy="61" r="0.9" fill="#95c9ff" opacity="0.110"/>
+<circle cx="1030" cy="67" r="1.1" fill="#d2e9ff" opacity="0.254"/>
+<circle cx="581" cy="133" r="0.9" fill="#ddc4ff" opacity="0.097"/>
+<circle cx="356" cy="167" r="0.6" fill="#ddc4ff" opacity="0.066"/>
+<circle cx="585" cy="10" r="0.6" fill="#95c9ff" opacity="0.059"/>
+<circle cx="878" cy="80" r="1.1" fill="#95c9ff" opacity="0.133"/>
+<circle cx="779" cy="77" r="0.9" fill="#d2e9ff" opacity="0.089"/>
+<circle cx="646" cy="140" r="0.9" fill="#95c9ff" opacity="0.148"/>
+<circle cx="60" cy="72" r="1.5" fill="#ddc4ff" opacity="0.180"/>
+<circle cx="1000" cy="66" r="0.9" fill="#95c9ff" opacity="0.321"/>
+<circle cx="10" cy="58" r="1.1" fill="#ddc4ff" opacity="0.309"/>
+<circle cx="896" cy="72" r="0.9" fill="#d2e9ff" opacity="0.054"/>
+<circle cx="708" cy="114" r="0.9" fill="#d2e9ff" opacity="0.151"/>
+<circle cx="34" cy="65" r="0.7" fill="#95c9ff" opacity="0.376"/>
+<circle cx="398" cy="135" r="1.5" fill="#95c9ff" opacity="0.103"/>
+<circle cx="1019" cy="14" r="0.7" fill="#d2e9ff" opacity="0.406"/>
+<circle cx="1043" cy="49" r="1.5" fill="#d2e9ff" opacity="0.329"/>
+<circle cx="448" cy="156" r="0.7" fill="#ddc4ff" opacity="0.096"/>
+<circle cx="867" cy="86" r="1.1" fill="#95c9ff" opacity="0.188"/>
+<circle cx="945" cy="138" r="1.5" fill="#d2e9ff" opacity="0.057"/>
+<circle cx="707" cy="141" r="0.7" fill="#95c9ff" opacity="0.081"/>
+<circle cx="1059" cy="51" r="0.6" fill="#ddc4ff" opacity="0.415"/>
+<circle cx="664" cy="73" r="1.5" fill="#ddc4ff" opacity="0.111"/>
+<circle cx="908" cy="146" r="1.1" fill="#95c9ff" opacity="0.106"/>
+<circle cx="235" cy="47" r="1.1" fill="#95c9ff" opacity="0.189"/>
+<circle cx="1077" cy="108" r="0.7" fill="#95c9ff" opacity="0.204"/>
+<g stroke="#81ead6" fill="none" opacity=".12"><ellipse cx="1081" cy="75.6" rx="213" ry="63.0" transform="rotate(-26 1081 75.6)"/><ellipse cx="1100" cy="88.2" rx="291" ry="88.2" transform="rotate(-26 1100 88.2)"/></g>
+</g><rect x="1" y="1" width="1118" height="178" rx="17" fill="none" stroke="#30466e" stroke-width="1.5"/>
+      <path d="M20 27V20Q20 13 27 13H53 M1067 167H1093Q1100 167 1100 160V153" fill="none" stroke="#81ead6" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g transform="translate(81 91)"><circle r="59" fill="#0a1529" stroke="#81ead6" stroke-opacity=".34" stroke-width="1.3"/>
+    <circle r="49" fill="none" stroke="#81ead6" stroke-dasharray="2 9" opacity=".55"/>
+    <path d="M-57 0A57 57 0 0 1 0 -57 M57 0A57 57 0 0 1 0 57" stroke="#81ead6" stroke-width="2.4" fill="none" opacity=".8"/>
+    <circle cx="0" cy="-57" r="3.1" fill="#81ead6"/><circle cx="57" cy="0" r="3.1" fill="#81ead6"/>
+    <g fill="none" stroke="#81ead6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><rect x="-25" y="-30" width="50" height="54" rx="12"/><rect x="-16" y="-20" width="13" height="19" rx="3"/><rect x="3" y="-20" width="13" height="19" rx="3"/><circle cx="-12" cy="13" r="3"/><circle cx="12" cy="13" r="3"/><path d="M-15 24L-25 35M15 24L25 35M-18 30H18"/></g></g><path d="M160 31V153" stroke="#81ead6" stroke-opacity=".26" stroke-width="1"/><text x="188" y="30" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" text-anchor="start" fill="#81ead6">COMPUTER VISION INTERNSHIP</text><text x="188" y="65" font-family="DejaVu Sans, Arial, sans-serif" font-size="29" font-weight="700" text-anchor="start" fill="#edf5ff">Indian Railways — Vadodara Division</text><text x="188" y="96" font-family="DejaVu Sans, Arial, sans-serif" font-size="20.0" font-weight="400" text-anchor="start" fill="#b7c9e1">YOLOv8x and ROI-based railway crowd congestion monitoring.</text><text x="188" y="156" font-family="DejaVu Sans Mono, monospace" font-size="15.5" font-weight="400" text-anchor="start" fill="#81ead6">YOLOv8x  /  OpenCV  /  Real-time monitoring</text></svg>
