@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a script-free, animated contribution shooter from GitHub's calendar."""
+"""Generate a script-free animated space-station journey from GitHub's calendar."""
 from __future__ import annotations
 import argparse
 from datetime import date, timedelta
@@ -11,10 +11,11 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from space_theme import panel_background
 
 LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2,
          "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-COLORS = ("#26313d", "#17627e", "#2489ad", "#65d8e3", "#ffcf6c")
+COLORS = ("#1b2941", "#245879", "#257f9f", "#61d9df", "#ffd28c")
 
 def normalize(username, records, source, declared_total=None):
     rows = sorted(records, key=lambda x: x["date"])
@@ -35,7 +36,7 @@ def normalize(username, records, source, declared_total=None):
             "days":rows}
 
 def read_url(url, data=None, token=None):
-    headers = {"User-Agent":"Anjali-Contribution-Shooter/1.0",
+    headers = {"User-Agent":"Anjali-Contribution-Expedition/2.0",
                "Accept":"application/json" if data else "text/html"}
     if data is not None: headers["Content-Type"]="application/json"
     if token: headers["Authorization"]="Bearer "+token
@@ -103,107 +104,145 @@ def section_anim(attr, values, times, dur, mode="linear"):
             f'repeatCount="indefinite" calcMode="{mode}"/>')
 
 def render(data):
-    days=data["days"]
-    first=date.fromisoformat(data["from"])
-    start=first-timedelta(days=(first.weekday()+1)%7)
-    x0,y0,dx,dy,cell=77,113,18.8,18,14.6
-    ship_y=270
-    any_active=[]
-    out=['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="328" viewBox="0 0 1120 328" role="img" aria-labelledby="title desc">',
-         '<title id="title">Animated GitHub contribution activity</title>',
-         f'<desc id="desc">{escape(data["username"])} had {data["total"]} contributions across {data["active_days"]} days from {data["from"]} to {data["to"]}. A small spaceship travels horizontally and shoots real active cells. Hit score is animation-only.</desc>',
-         '<rect x="1" y="1" width="1118" height="326" rx="16" fill="#10161e" stroke="#303a49"/>',
-         '<rect x="1" y="1" width="1118" height="48" rx="16" fill="#19212c"/>',
-         '<rect x="1" y="33" width="1118" height="16" fill="#19212c"/>',
-         '<path d="M1 49H1119" stroke="#303a49"/>',
-         '<rect x="30" y="18" width="12" height="12" rx="2" fill="#52c7f0"/>',
-         svg_text(52,29,"CONTRIBUTION ACTIVITY",17,"#f0f6fc",weight="700"),
-         svg_text(1085,29,"@"+data["username"].lower(),13,"#93a4b8","end",mono=True),
-         svg_text(30,77,f"{data['total']} contributions  ·  {data['active_days']} active days",16,"#f0f6fc",weight="700"),
-         svg_text(1085,76,f"{data['from']} — {data['to']}",12,"#a3afc0","end",mono=True)]
-    last_month=None
-    last_label_col=-999
-    for day in days:
-        d=date.fromisoformat(day["date"]); off=(d-start).days
-        col,row=divmod(off,7); x=x0+col*dx; y=y0+row*dy
-        if d.month!=last_month:
-            # Avoid two labels in the same week, but retain true calendar position.
-            if d.day==1 or (day is days[0] and d.day<=24):
-                if col-last_label_col>=2:
-                    out.append(svg_text(round(x,2),101,d.strftime("%b"),11,"#91a2b5",mono=True))
-                    last_label_col=col
-            last_month=d.month
-        lev=day["level"]; n=day["count"]
-        out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{cell}" height="{cell}" rx="2" fill="{COLORS[lev]}"><title>{d}: {n} contribution{"s" if n!=1 else ""}</title></rect>')
-        if n: any_active.append((x+cell/2,y+cell/2,n,d.isoformat()))
-    for label,row in [("MON",1),("WED",3),("FRI",5)]:
-        out.append(svg_text(58,int(y0+row*dy+11),label,10,"#8c9bad","end",mono=True))
-    # Space lane. Only 18 representative real active days are animated on dense calendars.
-    if len(any_active)>18:
-        targets=[any_active[round(i*(len(any_active)-1)/17)] for i in range(18)]
-    else: targets=any_active
-    out+=['<path d="M77 247H1080" stroke="#202b39" stroke-dasharray="3 5"/>',
-          '<path d="M77 289H1080" stroke="#2a3848"/>']
-    count=len(targets)
-    duration=max(5, count*1.22+1.6)
-    if targets:
-        xs=[t[0] for t in targets]
-        vals=[f"{xs[0]:.2f} {ship_y}"]; times=[0]
-        # Ship travels to each target, settles, then fires straight upward.
-        for i,x in enumerate(xs):
-            start_t=i*1.22
-            if i>0:
-                vals.append(f"{xs[i-1]:.2f} {ship_y}");times.append(start_t/duration)
-            vals.append(f"{x:.2f} {ship_y}");times.append((start_t+.46)/duration)
-            vals.append(f"{x:.2f} {ship_y}");times.append((start_t+1.13)/duration)
-        vals.append(f"{xs[0]:.2f} {ship_y}"); times.append(1)
-        out.append(f'<g transform="translate({xs[0]:.2f} {ship_y})">')
-        out.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(vals)}" keyTimes="{";".join(f"{f:.6f}" for f in times)}" dur="{duration:.6f}s" repeatCount="indefinite"/>')
-    else:
-        out.append(f'<g transform="translate(570 {ship_y})">')
-    # Distinct original pixel-inspired spacecraft.
-    out += ['<path d="M0 -19L7 -7L17 8L8 5L5 13H-5L-8 5L-17 8L-7 -7Z" fill="#e7f1ff" stroke="#76b7db" stroke-width="1.4"/>',
-            '<path d="M0 -10L4 -2L0 4L-4 -2Z" fill="#23c7ef"/>',
-            '<path d="M-5 13L0 21L5 13Z" fill="#f9b86a">',
-            '<animate attributeName="opacity" values=".48;1;.48" dur="0.38s" repeatCount="indefinite"/></path></g>']
-    hit_times=[]
-    for i,(x,y,n,day) in enumerate(targets):
-        # Every projectile and impact has the same overall loop period.
-        begin=(i*1.22+.49)/duration
-        hit=(i*1.22+.93)/duration
-        fade=(i*1.22+1.10)/duration
-        hit_times.append(hit)
-        out.append(f'<rect x="{x-1.3:.2f}" y="{ship_y-23}" width="2.6" height="9" rx="1" fill="#71ecff" opacity="0">')
-        out.append(section_anim("y",[ship_y-23,ship_y-23,round(y-4,2),round(y-4,2),ship_y-23],[0,begin,hit,fade,1],duration))
-        out.append(section_anim("opacity",[0,0,1,1,0,0],[0,begin,begin+.002,hit,hit+.002,1],duration))
-        out.append('</rect>')
-        out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="4" stroke="#ffd370" stroke-width="1.4" fill="none" opacity="0">')
-        out.append(section_anim("r",[4,4,11,11],[0,hit,fade,1],duration))
-        out.append(section_anim("opacity",[0,0,1,0,0],[0,hit,hit+.002,fade,1],duration))
+    # Aggregate the verified rolling calendar; each station is one real month.
+    months = {}
+    for day in data["days"]:
+        key = day["date"][:7]
+        m = months.setdefault(key, {"count": 0, "active_days": 0})
+        m["count"] += day["count"]
+        m["active_days"] += int(day["count"] > 0)
+    stops = list(months.items())
+    if not 1 <= len(stops) <= 13:
+        raise ValueError("Unexpected number of monthly stations")
+    assert sum(m["count"] for _, m in stops) == data["total"]
+    assert sum(m["active_days"] for _, m in stops) == data["active_days"]
+    split = (len(stops) + 1) // 2
+    step = 150
+    left = (1120 - step*(split-1))/2
+    positions = [(left + step*i, 135) for i in range(split)]
+    positions += [(left + step*(split-1-i), 329) for i in range(len(stops)-split)]
+    W,H=1120,508
+    duration = len(stops)*1.55 + 1.45
+    t0 = [i*1.55/duration for i in range(len(stops))]
+    t1 = [(i*1.55+.77)/duration for i in range(len(stops))]
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">',
+         '<title id="title">Contribution activity — space station expedition</title>',
+         f'<desc id="desc">{escape(data["username"])}: {data["total"]} real contributions on {data["active_days"]} active days between {data["from"]} and {data["to"]}. A spacecraft visits each monthly station in chronological order. Each station shows its actual contribution total and active-day count; zero months remain zero.</desc>',
+         panel_background(W,H,"station-expedition","#69e7f1"),
+         '<path d="M25 54H1095" stroke="#34496e" stroke-opacity=".8"/>',
+         '<circle cx="33" cy="27" r="5" fill="#7de5ff"/>',
+         svg_text(48,32,"CONTRIBUTION ACTIVITY",19,"#eff6ff",weight="700"),
+         svg_text(1086,32,"@"+data["username"].lower(),13,"#9cb6d0","end",mono=True),
+         svg_text(31,81,"SPACE STATION EXPEDITION",13,"#75dff0",mono=True,weight="700"),
+         svg_text(31,108,f'{data["total"]} contributions  ·  {data["active_days"]} active days',22,"#e9f5ff",weight="700"),
+         svg_text(1086,107,f'{data["from"]}  —  {data["to"]}',13,"#a9bdd6","end",mono=True)]
+    # Dashed flight corridor, with a rounded U-turn at the right of the map.
+    for i,((x,y),(nx,ny)) in enumerate(zip(positions,positions[1:])):
+        if y==ny:
+            path=f'M{x:.1f} {y}H{nx:.1f}'
+        else:
+            path=f'M{x:.1f} {y}C{x+62:.1f} {y} {x+62:.1f} {ny} {nx:.1f} {ny}'
+        out.append(f'<path d="{path}" stroke="#42698a" stroke-width="1.8" stroke-dasharray="4 7" fill="none" stroke-linecap="round"/>')
+        # Segment becomes illuminated as the spacecraft completes this leg.
+        arrival=t0[i+1]
+        out.append(f'<path d="{path}" stroke="#64e3f2" stroke-width="2.5" stroke-opacity=".8" opacity="0" fill="none">')
+        out.append(section_anim("opacity",[0,1,1,0],[0,arrival,0.985,1],duration,"discrete"))
+        out.append('</path>')
+        if y==ny:
+            mid=(x+nx)/2
+            direction=1 if nx>x else -1
+            out.append(f'<path d="M{mid-4*direction:.1f} {y-3}L{mid+3*direction:.1f} {y}L{mid-4*direction:.1f} {y+3}" fill="none" stroke="#6a91b7" stroke-width="1.4"/>')
+    peak=max((m["count"] for _,m in stops), default=0)
+    for i,((key,m),(x,y)) in enumerate(zip(stops,positions)):
+        count=m["count"]; active=m["active_days"]
+        accent="#ffd28c" if count and count==peak else ("#65e7de" if count else "#657eaa")
+        label=date.fromisoformat(key+"-01").strftime("%b '%y").upper()
+        sy=y+30
+        out.append(f'<g><title>{key}: {count} contributions across {active} active days</title>')
+        out.append(f'<path d="M{x} {y}V{sy-14}" stroke="{accent}" stroke-opacity=".68" stroke-width="1.2"/>')
+        # Station docking beacon, circle and orbit.
+        out.append(f'<circle cx="{x}" cy="{y}" r="4.8" fill="{accent}" stroke="#10213a" stroke-width="1.5"/>')
+        out.append(f'<circle cx="{x}" cy="{sy}" r="29" fill="#101c32" stroke="{accent}" stroke-opacity=".56" stroke-width="1.6"/>')
+        out.append(f'<ellipse cx="{x}" cy="{sy}" rx="35" ry="10" transform="rotate(-22 {x} {sy})" fill="none" stroke="{accent}" opacity=".28"/>')
+        out.append(f'<g transform="translate({x} {sy})" stroke="{accent}" stroke-width="1.8" stroke-linejoin="round" fill="#102439">')
+        # Original orbital station: core, solar arrays and docking mast.
+        out.append('<rect x="-25" y="-7" width="15" height="14" rx="2"/><rect x="10" y="-7" width="15" height="14" rx="2"/>'
+                   '<path d="M-20 -7v14m5-14v14m-10-7H-10M15-7v14m5-14v14M10 0H25M-10 0H-7M7 0H10" fill="none" opacity=".7"/>'
+                   '<rect x="-7" y="-14" width="14" height="28" rx="5"/>'
+                   '<path d="M0 -14v-6m-5 1h10M-4 14l-4 5h16l-4-5" fill="none"/>'
+                   f'<circle cx="0" cy="0" r="3.5" fill="{accent}" stroke="none"/></g>')
+        # Glow ring, activated only during docking.
+        a=t0[i]; b=min(t1[i],.98)
+        if i==0: times=[0,b,b+.008,1]; values=[1,1,0,0]
+        else: times=[0,a,a+.006,b,b+.008,1]; values=[0,0,1,1,0,0]
+        out.append(f'<circle cx="{x}" cy="{sy}" r="34" fill="none" stroke="{accent}" stroke-width="2.6" opacity="{1 if i==0 else 0}">')
+        out.append(section_anim("opacity",values,times,duration))
         out.append('</circle>')
-    # Real data legend and animated game score are explicitly separate.
-    out += [svg_text(30,310,f"SPACE RUN  /  {count} TARGETS",11,"#a5b3c6",mono=True),
-            svg_text(260,310,"HITS",11,"#a5b3c6",mono=True)]
-    for k in range(count+1):
-        out.append(f'<text x="308" y="310" font-size="12" fill="#73dfff" font-family="monospace" font-weight="bold" opacity="{1 if k==0 else 0}">{k:02d}/{count:02d}')
-        if count:
-            if k==0: out.append(section_anim("opacity",[1,0,0],[0,hit_times[0],1],duration,"discrete"))
-            elif k==count: out.append(section_anim("opacity",[0,1,1],[0,hit_times[-1],1],duration,"discrete"))
-            else: out.append(section_anim("opacity",[0,1,0,0],[0,hit_times[k-1],hit_times[k],1],duration,"discrete"))
-        out.append('</text>')
-    out.append(svg_text(815,310,"LESS",11,"#9ca9b8",mono=True))
-    for k,c in enumerate(COLORS):
-        out.append(f'<rect x="{860+k*19}" y="299" width="14" height="14" rx="2" fill="{c}"/>')
-    out.append(svg_text(961,310,"MORE",11,"#9ca9b8",mono=True))
-    out.append(svg_text(1085,310,"GITHUB DATA",11,"#75cfe8","end",mono=True))
-    out.append('</svg>')
+        out.append(svg_text(x,sy+47,label,15,"#dce8f7","middle",weight="700"))
+        out.append(svg_text(x,sy+71,f"{count:,}",23,accent,"middle",weight="700"))
+        out.append(svg_text(x,sy+88,f'{active} active day'+('s' if active!=1 else ''),11.5,"#9fb2ce","middle",mono=True))
+        out.append('</g>')
+    # Ship stays docked for each station, then departs for the next. The U-turn
+    # is traversed through sampled cubic points, not an instant diagonal jump.
+    vals=[];times=[]
+    def at(t,x,y):
+        vals.append(f"{x:.3f} {y:.3f}");times.append(t/duration)
+    at(0,*positions[0])
+    for i,(x,y) in enumerate(positions):
+        at(i*1.55+.77,x,y)
+        if i+1<len(positions):
+            nx,ny=positions[i+1]
+            if y!=ny:
+                for k in range(1,9):
+                    u=k/9;v=1-u
+                    xx=v**3*x+3*v*v*u*(x+62)+3*v*u*u*(x+62)+u**3*nx
+                    yy=v**3*y+3*v*v*u*y+3*v*u*u*ny+u**3*ny
+                    at(i*1.55+.77+.78*u,xx,yy)
+            at((i+1)*1.55,nx,ny)
+    at(duration,*positions[-1])
+    out.append(f'<g transform="translate({positions[0][0]} {positions[0][1]})">')
+    out.append(f'<animateTransform attributeName="transform" type="translate" values="{";".join(vals)}" keyTimes="{";".join(f"{t:.6f}" for t in times)}" dur="{duration:.6f}s" repeatCount="indefinite"/>')
+    # A spaceship facing the direction of travel; no collisions and no attacks.
+    out.append('<g>')
+    # Rotate during the curved transfer. The separate inner group preserves position.
+    if len(positions)>split:
+        turn0=((split-1)*1.55+.77)/duration
+        turn1=(split*1.55)/duration
+        out.append(f'<animateTransform attributeName="transform" type="rotate" values="0;0;90;180;180" keyTimes="0;{turn0:.6f};{(turn0+turn1)/2:.6f};{turn1:.6f};1" dur="{duration:.6f}s" repeatCount="indefinite"/>')
+    out.append('<path d="M-12 -4L-21 0L-12 4Z" fill="#f9b86a"><animate attributeName="opacity" values=".4;1;.4" dur=".45s" repeatCount="indefinite"/></path>'
+               '<path d="M-13 -5L-6 -9L12 -2L17 0L12 2L-6 9L-13 5Z" fill="#e9f5ff" stroke="#70c9eb" stroke-width="1.1"/>'
+               '<path d="M0 -3L8 0L0 3Z" fill="#1e8db5"/>'
+               '<path d="M-6 -9L-12 -13L-10 -5M-6 9L-12 13L-10 5" fill="#82e3f5" stroke="#82e3f5" stroke-width="1"/>'
+               '</g></g>')
+    # Header telemetry changes at each actual chronological stop.
+    cumulative=0
+    for i,((key,m),_) in enumerate(zip(stops,positions)):
+        cumulative+=m["count"]
+        status=f'STATION {i+1:02d}/{len(stops):02d}  ·  {cumulative:,} CONTRIBUTIONS LOGGED'
+        out.append(f'<g opacity="{1 if i==0 else 0}">')
+        out.append(svg_text(1086,80,status,12,"#75e0f1","end",mono=True,weight="700"))
+        if i==0 and len(stops)>1:
+            out.append(section_anim("opacity",[1,0,0],[0,t0[1],1],duration,"discrete"))
+        elif i==len(stops)-1:
+            if i>0: out.append(section_anim("opacity",[0,1,1],[0,t0[i],1],duration,"discrete"))
+        else:
+            out.append(section_anim("opacity",[0,1,0,0],[0,t0[i],t0[i+1],1],duration,"discrete"))
+        out.append('</g>')
+    out += ['<path d="M26 464H1094" stroke="#34496e"/>',
+            '<circle cx="38" cy="483" r="4.4" fill="#65e7de"/>',
+            svg_text(50,488,"ACTIVE MONTH",11.5,"#a7c6df",mono=True),
+            '<circle cx="175" cy="483" r="4.4" fill="#657eaa"/>',
+            svg_text(187,488,"NO ACTIVITY",11.5,"#a7c6df",mono=True),
+            '<circle cx="305" cy="483" r="4.4" fill="#ffd28c"/>',
+            svg_text(317,488,"PEAK MONTH",11.5,"#a7c6df",mono=True),
+            svg_text(1086,488,"REAL GITHUB DATA  ·  MONTHLY STOPS",11.5,"#a7c6df","end",mono=True),'</svg>']
     return "\n".join(out)+"\n"
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--username",default="AnjaliChaurasiya11")
     p.add_argument("--input",type=Path,help="Verified JSON snapshot for offline rendering")
-    p.add_argument("--output",type=Path,default=Path("assets/contribution-shooter.svg"))
+    p.add_argument("--output",type=Path,default=Path("assets/contribution-expedition.svg"))
     p.add_argument("--data-output",type=Path,default=Path("assets/contributions.json"))
     args=p.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9-]{1,39}",args.username): p.error("Invalid GitHub username")
