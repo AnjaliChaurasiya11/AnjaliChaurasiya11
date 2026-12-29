@@ -9,7 +9,7 @@ on:
       - scripts/update_contributions.py
       - scripts/space_theme.py
   schedule:
-    - cron: '19 2 * * *'
+    - cron: '19 */6 * * *'
 
 permissions:
   contents: write
@@ -21,14 +21,16 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Fetch GitHub activity and regenerate animation
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_contributions.py --username AnjaliChaurasiya11
-      - name: Regenerate and restore the daily rocket shooter
+      - name: Regenerate rocket charts and live profile metrics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -125,13 +127,79 @@ jobs:
           source=source.replace('src="./assets/contribution-rocket-arcade.svg"','src="./assets/contribution-rocket-arcade.svg?title=stellar"').replace('src="./assets/contribution-expedition.svg?orbit=2"','src="./assets/contribution-expedition.svg?title=orbital"')
           source=source.replace('alt="Animated rocket-shooter heatmap','alt="Stellar Arcade — animated rocket-shooter heatmap').replace('alt="Animated orbital constellation','alt="Orbital Expedition — animated orbital constellation')
           source=source.replace('src="./assets/contribution-rocket-arcade.svg?title=stellar"','src="./assets/stellar-arcade.svg"').replace('src="./assets/contribution-expedition.svg?title=orbital"','src="./assets/orbital-expedition.svg"')
+          # Render all numeric profile cards from GitHub instead of separate cached widgets.
+          import os, re, urllib.request
+          from collections import Counter
+          calendar={date.fromisoformat(r['date']):int(r['count']) for r in rows}
+          day_end=date.fromisoformat(D['to']); day_start=date.fromisoformat(D['from'])
+          last=day_end if calendar.get(day_end,0)>0 else day_end-timedelta(days=1)
+          cur=0; cursor=last
+          while calendar.get(cursor,0)>0:
+              cur+=1; cursor-=timedelta(days=1)
+          longest=0; run=0; longest_end=None
+          cursor=day_start
+          while cursor<=day_end:
+              run=run+1 if calendar.get(cursor,0)>0 else 0
+              if run>longest: longest=run; longest_end=cursor
+              cursor+=timedelta(days=1)
+          def period(a,b):
+              return a.strftime('%b %d') if a==b else a.strftime('%b %d')+' – '+b.strftime('%b %d')
+          current_label=period(last-timedelta(days=cur-1),last) if cur else 'No active streak'
+          longest_label=period(longest_end-timedelta(days=longest-1),longest_end) if longest else 'No active streak'
+          def label(x,y,value,size=20,fill='#dce7f7',anchor='middle',weight='400'):
+              return f'<text x="{x}" y="{y}" font-family="Arial, sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{escape(str(value))}</text>'
+          def panel(name,h,parts):
+              return f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{h}" viewBox="0 0 1120 {h}" role="img" aria-label="{escape(name)}">'+panel_background(1120,h,seed=name)+''.join(parts)+'</svg>\n'
+          def save(name,content):
+              ET.fromstring(content); Path('assets/'+name).write_text(content)
+          parts=[label(31,38,'STREAK SIGNAL',20,'#e8f3ff','start','700'),label(1089,38,'ROLLING YEAR · GITHUB CALENDAR',13,'#92bcd3','end'),'<path d="M374 65V258 M746 65V258" stroke="#405974"/>',label(187,153,D['total'],55,'#69e7f1','middle','700'),label(187,194,'Total contributions',21),label(187,231,day_start.strftime('%b %d, %Y')+' – '+day_end.strftime('%b %d, %Y'),13,'#92bcd3'),'<circle cx="560" cy="129" r="57" fill="none" stroke="#33495e" stroke-width="6"/>','<circle cx="560" cy="129" r="57" fill="none" stroke="#c79aff" stroke-width="6" stroke-dasharray="325 36" stroke-linecap="round" transform="rotate(-90 560 129)"/>',label(560,147,cur,52,'#fff0a0','middle','700'),label(560,213,'Current streak',23,'#f3d7ff','middle','700'),label(560,246,current_label,16,'#92d9cc'),label(933,153,longest,55,'#c79aff','middle','700'),label(933,194,'Longest streak',21),label(933,231,longest_label,16,'#92bcd3'),label(560,278,'DAY COUNT · UPDATED FROM THE SAME CALENDAR AS BOTH ROCKET CHARTS',12,'#6f96b7')]
+          save('live-streak.svg',panel('Streak Signal',296,parts))
+          source=re.sub(r'src="https://streak-stats\.demolab\.com/[^\"]*"','src="./assets/live-streak.svg"',source)
+          # Use official public GitHub API for repository counts, stars, followers and language bytes.
+          def api(path):
+              headers={'Accept':'application/vnd.github+json','User-Agent':'Anjali-Profile-Refresh','X-GitHub-Api-Version':'2022-11-28'}
+              token=os.environ.get('GITHUB_TOKEN')
+              if token: headers['Authorization']='Bearer '+token
+              request=urllib.request.Request('https://api.github.com'+path,headers=headers)
+              with urllib.request.urlopen(request,timeout=12) as response: return json.load(response)
+          try:
+              username=D['username']; user=api('/users/'+username); repos=[]
+              for p in range(1,21):
+                  page=api('/users/'+username+'/repos?type=owner&per_page=100&page='+str(p))
+                  repos.extend(r for r in page if not r.get('private'))
+                  if len(page)<100: break
+              assert len(repos)==int(user['public_repos']), 'Public repository list is incomplete'
+              signals=[('Stars',sum(int(r.get('stargazers_count',0)) for r in repos),'#62afff'),('Contributions',D['total'],'#69e7f1'),('Public repos',user['public_repos'],'#bb97ff'),('Followers',user['followers'],'#6ce4a3')]
+              parts=[label(30,38,'PROFILE SIGNAL',22,'#edf5ff','start','700'),label(1088,38,'GITHUB DATA · 12-MONTH CONTRIBUTIONS',13,'#92bcd3','end')]
+              for i,(name,value,color) in enumerate(signals):
+                  x=29+i*270; parts.extend([f'<rect x="{x}" y="62" width="252" height="150" rx="13" fill="#0b1626" stroke="{color}" stroke-opacity=".43"/>',label(x+19,93,name,17,'#b7c9e1','start','700'),label(x+19,155,value,43,color,'start','700'),f'<rect x="{x+19}" y="182" width="214" height="5" rx="2.5" fill="{color}" opacity=".55"/>'])
+              save('live-profile-signal.svg',panel('Profile Signal',240,parts))
+              follower=str(user['followers']); badge=f'<svg xmlns="http://www.w3.org/2000/svg" width="174" height="28" viewBox="0 0 174 28"><rect width="174" height="28" rx="3" fill="#6654a8"/><rect width="117" height="28" rx="3" fill="#24292f"/>'+label(58,19,'GITHUB FOLLOWERS',10,'#fff','middle','700')+label(145,19,follower,13,'#fff','middle','700')+'</svg>'
+              save('live-followers.svg',badge)
+              languages=Counter()
+              for repo in repos:
+                  if repo.get('fork') or repo['name'].lower()==username.lower(): continue
+                  languages.update({name:int(size) for name,size in api('/repos/'+repo['full_name']+'/languages').items()})
+              top=languages.most_common(6); total=sum(languages.values())
+              if len(languages)>6: top.append(('Other',total-sum(size for _,size in top)))
+              height=max(215,94+35*len(top)); parts=[label(30,38,'LANGUAGE STACK',22,'#edf5ff','start','700'),label(30,64,'Public project repositories · language bytes · excluding forks and profile repo',15,'#9fb6cf','start'),label(1090,38,'GITHUB DATA',13,'#92bcd3','end')]
+              palette=['#df9d55','#69c4ef','#c49bff','#6ce4a3','#e9d36f','#ee8a81','#8a9bad']
+              if not top: parts.append(label(560,139,'No public project language data yet',20))
+              for i,(name,size) in enumerate(top):
+                  y=91+i*35; pct=100*size/total if total else 0; col=palette[i%len(palette)]
+                  parts.extend([f'<circle cx="38" cy="{y-4}" r="5" fill="{col}"/>',label(52,y,name,18,'#e5edf9','start','700'),label(321,y,f'{pct:.1f}%',16,col,'end','700'),f'<rect x="345" y="{y-13}" width="735" height="12" rx="6" fill="#253248"/>',f'<rect x="345" y="{y-13}" width="{735*pct/100:.2f}" height="12" rx="6" fill="{col}"/>'])
+              save('live-language-stack.svg',panel('Language Stack',height,parts))
+          except Exception as ex:
+              print('Public profile metadata refresh unavailable; retaining previous cards:',type(ex).__name__)
+          for regex,file in [(r'src="https://www\.gitskins\.com/api/section/stats[^\"]*"','live-profile-signal.svg'),(r'src="https://www\.gitskins\.com/api/section/stack[^\"]*"','live-language-stack.svg'),(r'src="https://img\.shields\.io/github/followers/[^\"]*"','live-followers.svg')]:
+              if Path('assets/'+file).exists(): source=re.sub(regex,'src="./assets/'+file+'"',source)
           readme.write_text(source)
           PY
       - name: Commit updated contribution assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/contribution-expedition.svg assets/contribution-rocket-arcade.svg assets/stellar-arcade.svg assets/orbital-expedition.svg assets/contributions.json README.md
+          git add assets/contribution-expedition.svg assets/contribution-rocket-arcade.svg assets/stellar-arcade.svg assets/orbital-expedition.svg assets/contributions.json assets/live-*.svg README.md
           if git diff --cached --quiet; then
             echo 'Calendar unchanged.'
           else
