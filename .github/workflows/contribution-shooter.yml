@@ -28,11 +28,100 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/update_contributions.py --username AnjaliChaurasiya11
+      - name: Regenerate and restore the daily rocket shooter
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from datetime import date, timedelta
+          from xml.sax.saxutils import escape
+          import json, sys
+          sys.path.insert(0, 'scripts')
+          from space_theme import panel_background
+          
+          D = json.loads(Path('assets/contributions.json').read_text())
+          rows = sorted(D['days'], key=lambda r: r['date'])
+          assert rows, 'Contribution calendar is empty'
+          start = date.fromisoformat(D['from'])
+          end = date.fromisoformat(D['to'])
+          base = start - timedelta(days=(start.weekday()+1)%7)
+          weeks = (end-base).days//7+1
+          step = min(18.8, 995/max(1,weeks-1))
+          colors = ['#20262e','#0e4429','#006d32','#26a641','#39d353']
+          W,H = 1120,390
+          out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">', '<title id="title">Animated GitHub contribution activity — rocket shooter</title>', '<desc id="desc">Real daily GitHub contributions; an animated rocket scans active cells. Hit score is an animation only.</desc>', '<rect x="1" y="1" width="1118" height="388" rx="17" fill="#0d1117" stroke="#30363d"/><g fill="#7d8590" opacity=".48"><circle cx="22" cy="115" r="1.5"/><circle cx="41" cy="190" r="1.4"/><circle cx="29" cy="322" r="1.8"/><circle cx="1095" cy="142" r="1.5"/><circle cx="1100" cy="247" r="1.5"/><circle cx="1077" cy="337" r="1.7"/></g>']
+          def add(v): out.append(v)
+          def txt(x,y,s,size=12,color='#93a4b8',anchor='start',bold=False):
+              add(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="monospace" font-weight="{"700" if bold else "400"}" text-anchor="{anchor}">{escape(str(s))}</text>')
+          add('<path d="M1 49H1119" stroke="#30466e"/><rect x="30" y="18" width="12" height="12" rx="2" fill="#52c7f0"/>')
+          txt(52,29,'CONTRIBUTION ACTIVITY',17,'#f0f6fc',bold=True)
+          txt(1085,29,'@'+D['username'].lower(),13,anchor='end')
+          txt(30,77,f"{D['total']} contributions  ·  {D['active_days']} active days",16,'#f0f6fc',bold=True)
+          txt(1085,76,f"{D['from']} — {D['to']}",12,anchor='end')
+          targets=[]
+          last_month=None
+          for r in rows:
+              day=date.fromisoformat(r['date']); delta=(day-base).days
+              if delta<0: continue
+              x=77+(delta//7)*step; y=113+(delta%7)*18
+              month=(day.year,day.month)
+              if month!=last_month:
+                  if last_month is None or day.day<=7: txt(round(x,2),101,day.strftime('%b'),11)
+                  last_month=month
+              count=int(r['count']); level=max(0,min(4,int(r.get('level',0))))
+              if count>0 and level==0: level=1
+              add(f'<rect x="{x:.2f}" y="{y:.2f}" width="14.6" height="14.6" rx="2" fill="{colors[level]}"><title>{day}: {count} contributions</title></rect>')
+              if count>0: targets.append((x+7.3,y+7.3))
+          for y, label in [(142,'MON'),(178,'WED'),(214,'FRI')]: txt(58,y,label,10,anchor='end')
+          add('<path d="M77 345H1080" stroke="#30363d" opacity=".65"/>')
+          n=len(targets); dur=13.0
+          left,right=84.3,1080.0
+          hits=[]
+          for x,y in targets:
+              fire=.02+.68*(x-left)/(right-left); hit=fire+.065; end=hit+.16
+              hits.append(hit)
+              # Glowing green projectiles sweep from the blue rocket to real active cells.
+              add(f'<circle cx="{x:.2f}" cy="269" r="3.7" fill="#8df8a2" opacity="0"><animate attributeName="cy" values="269;269;{y:.2f};269" keyTimes="0;{fire:.8f};{hit:.8f};1" dur="{dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{fire:.8f};{hit:.8f};1" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></circle>')
+              add(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="9.7" fill="none" stroke="#56e67a" stroke-width="2.1" opacity="0"><animate attributeName="r" values="7;7;13;10;10" keyTimes="0;{hit:.8f};{hit+.04:.8f};{end:.8f};1" dur="{dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.8;0;0" keyTimes="0;{hit:.8f};{hit+.045:.8f};{end:.8f};1" dur="{dur}s" repeatCount="indefinite"/></circle>')
+              add(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" fill="#a0ffaf" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;{hit:.8f};{end:.8f};1" dur="{dur}s" repeatCount="indefinite"/></circle>')
+          # Small green target beacons below the heatmap.
+          for x in sorted(set(x for x,y in targets)):
+              add(f'<circle cx="{x:.2f}" cy="258" r="3.4" fill="#60d77d" opacity=".55"><animate attributeName="opacity" values=".22;.8;.22" dur="2.2s" repeatCount="indefinite"/></circle>')
+          # Continuous left-to-right and return sweep, no abrupt teleport.
+          add(f'<g transform="translate({left} 292)"><animateTransform attributeName="transform" type="translate" values="{left} 292;{left} 292;{right} 292;{left} 292" keyTimes="0;.02;.70;1" dur="{dur}s" repeatCount="indefinite"/>')
+          add('<path d="M0 -27 C-4 -12 -8 1 -17 17 L-8 13 L0 10 L8 13 L17 17 C8 1 4 -12 0 -27Z" fill="#2f81f7" stroke="#77b9ff" stroke-width="1.2"/><path d="M0 -23 L0 10 L-9 13 Z" fill="#6bb5ff" opacity=".75"/><circle cy="-8" r="4.2" fill="#d9eeff"/><circle cy="-8" r="7.5" fill="#8bd9ff" opacity=".2"/><path d="M-5 14L0 27L5 14Z" fill="#ffb15d"><animate attributeName="opacity" values=".55;1;.55" dur=".3s" repeatCount="indefinite"/></path></g>')
+          txt(30,369,f'SPACE RUN / {n} TARGETS',11); txt(225,369,'HITS',11)
+          counts=[(0,0)]
+          for h in sorted(set(hits)):
+              counts.append((h,sum(v<=h for v in hits)))
+          for i,(begin,score) in enumerate(counts):
+              finish=counts[i+1][0] if i+1<len(counts) else 1
+              vals=[]; ticks=[]
+              if begin>0: vals.append('0'); ticks.append(0)
+              vals.append('1'); ticks.append(begin)
+              if finish<1: vals.extend(['0','0']); ticks.extend([finish,1])
+              else: vals.append('1'); ticks.append(1)
+              v=';'.join(vals); k=';'.join(f'{z:.8f}' for z in ticks)
+              add(f'<text x="308" y="369" fill="#71e88c" font-size="12" font-family="monospace" font-weight="bold" opacity="{1 if i==0 else 0}">{score:02d}/{n:02d}<animate attributeName="opacity" values="{v}" keyTimes="{k}" calcMode="discrete" dur="{dur}s" repeatCount="indefinite"/></text>')
+          txt(815,369,'LESS',11)
+          for i,c in enumerate(colors): add(f'<rect x="{860+19*i}" y="358" width="14" height="14" rx="2" fill="{c}"/>')
+          txt(961,369,'MORE',11); txt(1085,369,'GITHUB DATA',11,'#75cfe8','end')
+          add('</svg>')
+          svg='\n'.join(out)+'\n'
+          import xml.etree.ElementTree as ET
+          ET.fromstring(svg)
+          Path('assets/contribution-rocket-arcade.svg').write_text(svg)
+          readme=Path('README.md'); source=readme.read_text()
+          anchor='<h2>GitHub Activity</h2>'
+          block='\n\n<p align="center">\n  <img src="./assets/contribution-rocket-arcade.svg" width="100%" alt="Animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />\n</p>'
+          if 'src="./assets/contribution-rocket-arcade.svg"' not in source:
+              assert anchor in source, 'Expected GitHub Activity heading missing'
+              readme.write_text(source.replace(anchor,anchor+block,1))
+          PY
       - name: Commit updated contribution assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/contribution-expedition.svg assets/contributions.json
+          git add assets/contribution-expedition.svg assets/contribution-rocket-arcade.svg assets/contributions.json README.md
           if git diff --cached --quiet; then
             echo 'Calendar unchanged.'
           else
