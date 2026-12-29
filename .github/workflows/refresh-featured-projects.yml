@@ -38,7 +38,7 @@ jobs:
           if renderer_text!=revised_renderer: renderer_file.write_text(revised_renderer)
           render=runpy.run_path('scripts/render_mission_cards.py')['render']
           cards=json.loads(Path('design/cards.json').read_text())
-          assert len(cards)==6 and all(m['kind']!='nodes' for m in cards)
+          assert cards and len({m['file'] for m in cards})==len(cards), 'Missing or duplicate card configuration'
           for i,m in enumerate(cards):
               root=ET.fromstring(render(m))
               art=next(g for g in root.iter(q('g')) if g.get('clip-path')=='url(#art)')
@@ -123,7 +123,7 @@ jobs:
           '''
               s=s[:s.index('<!-- Contact Information -->')]+contact.strip()+'\n'
           assert 'ai_help_desk_2.0' in s and 'railway-safety-analytics' in s and 'mission-project-trustworthy' not in s
-          assert s.count('assets/space/compact-mission-')==6
+          assert all('./assets/space/compact-mission-'+m['file']+'.svg' in s for m in cards), 'Configured card missing from README'
           p.write_text(s)
           PY
       - name: Publish refreshed profile assets
