@@ -152,8 +152,9 @@ jobs:
               return f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{h}" viewBox="0 0 1120 {h}" role="img" aria-label="{escape(name)}">'+panel_background(1120,h,seed=name)+''.join(parts)+'</svg>\n'
           def save(name,content):
               ET.fromstring(content); Path('assets/'+name).write_text(content)
-          parts=[label(31,38,'STREAK SIGNAL',20,'#e8f3ff','start','700'),label(1089,38,'ROLLING YEAR · GITHUB CALENDAR',13,'#92bcd3','end'),'<path d="M374 65V258 M746 65V258" stroke="#405974"/>',label(187,153,D['total'],55,'#69e7f1','middle','700'),label(187,194,'Total contributions',21),label(187,231,day_start.strftime('%b %d, %Y')+' – '+day_end.strftime('%b %d, %Y'),13,'#92bcd3'),'<circle cx="560" cy="129" r="57" fill="none" stroke="#33495e" stroke-width="6"/>','<circle cx="560" cy="129" r="57" fill="none" stroke="#c79aff" stroke-width="6" stroke-dasharray="325 36" stroke-linecap="round" transform="rotate(-90 560 129)"/>',label(560,147,cur,52,'#fff0a0','middle','700'),label(560,213,'Current streak',23,'#f3d7ff','middle','700'),label(560,246,current_label,16,'#92d9cc'),label(933,153,longest,55,'#c79aff','middle','700'),label(933,194,'Longest streak',21),label(933,231,longest_label,16,'#92bcd3'),label(560,278,'DAY COUNT · UPDATED FROM THE SAME CALENDAR AS BOTH ROCKET CHARTS',12,'#6f96b7')]
-          save('live-streak.svg',panel('Streak Signal',296,parts))
+          parts=[label(31,38,'STREAK SIGNAL',20,'#e8f3ff','start','700'),label(1089,38,'ROLLING YEAR · GITHUB CALENDAR',13,'#92bcd3','end'),'<path d="M374 65V258 M746 65V258" stroke="#405974"/>',label(187,153,D['total'],55,'#69e7f1','middle','700'),label(187,194,'Total contributions',21),label(187,231,day_start.strftime('%b %d, %Y')+' – '+day_end.strftime('%b %d, %Y'),13,'#92bcd3'),'<circle cx="560" cy="129" r="57" fill="none" stroke="#33495e" stroke-width="6"/>','<circle cx="560" cy="129" r="57" fill="none" stroke="#c79aff" stroke-width="6" stroke-dasharray="325 36" stroke-linecap="round" transform="rotate(-90 560 129)"/>',label(560,147,cur,52,'#fff0a0','middle','700'),label(560,213,'Current streak',23,'#f3d7ff','middle','700'),label(560,246,current_label,16,'#92d9cc'),label(933,153,longest,55,'#c79aff','middle','700'),label(933,194,'Longest streak',21),label(933,231,longest_label,16,'#92bcd3')]
+          save('live-streak.svg',panel('Streak Signal',280,parts))
+          save('live-streak-clean.svg',panel('Streak Signal',280,parts))
           source=re.sub(r'src="https://streak-stats\.demolab\.com/[^\"]*"','src="./assets/live-streak.svg"',source)
           # Use official public GitHub API for repository counts, stars, followers and language bytes.
           def api(path):
@@ -193,6 +194,13 @@ jobs:
               print('Public profile metadata refresh unavailable; retaining previous cards:',type(ex).__name__)
           for regex,file in [(r'src="https://www\.gitskins\.com/api/section/stats[^\"]*"','live-profile-signal.svg'),(r'src="https://www\.gitskins\.com/api/section/stack[^\"]*"','live-language-stack.svg'),(r'src="https://img\.shields\.io/github/followers/[^\"]*"','live-followers.svg')]:
               if Path('assets/'+file).exists(): source=re.sub(regex,'src="./assets/'+file+'"',source)
+          if '<!-- Contact hub -->' in source:
+              before,contact=source.split('<!-- Contact hub -->',1)
+              contact=re.sub(r'(?m)^[ \t]*<p align="center"><sub>[^<]*</sub></p>[ \t]*\n?', '',contact)
+              contact=re.sub(r'(?m)^[ \t]*<a href="tel:[^"]+"[^>]*>.*?</a>[ \t]*\n?', '',contact)
+              contact=re.sub(r'(?m)^[ \t]*&nbsp;[ \t]*\n(?=\s*</p>)','',contact)
+              source=before+'<!-- Contact hub -->'+contact
+          source=source.replace('src="./assets/live-streak.svg"','src="./assets/live-streak-clean.svg"')
           readme.write_text(source)
           PY
       - name: Commit updated contribution assets
