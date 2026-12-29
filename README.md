@@ -170,6 +170,6 @@
 <p align="center">
   <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="./assets/live-followers.svg" alt="GitHub followers – AnjaliChaurasiya11" /></a>
   &nbsp;
-  <a href="tel:+917879389536" title="Phone"><img src="https://img.shields.io/badge/Phone-%2B91_78793_89536-287F83?style=for-the-badge&amp;logoColor=white" alt="Phone +91 78793 89536" /></a>
+
 </p>
 <p align="center"><sub>anjalichaurasiya209@gmail.com · +91 78793 89536</sub></p>
