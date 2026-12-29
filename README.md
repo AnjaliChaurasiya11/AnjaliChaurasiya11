@@ -144,7 +144,7 @@
 </p>
 
 <p align="center">
-  <img width="92%" src="./assets/live-streak.svg" alt="GitHub contribution streak" />
+  <img width="92%" src="./assets/live-streak-clean.svg" alt="GitHub contribution streak" />
 </p>
 
 <p align="center">
@@ -169,7 +169,5 @@
 </p>
 <p align="center">
   <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="./assets/live-followers.svg" alt="GitHub followers – AnjaliChaurasiya11" /></a>
-  &nbsp;
 
 </p>
-<p align="center"><sub>anjalichaurasiya209@gmail.com · +91 78793 89536</sub></p>

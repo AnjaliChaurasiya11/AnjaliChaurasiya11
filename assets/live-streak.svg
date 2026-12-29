@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="296" viewBox="0 0 1120 296" role="img" aria-label="Streak Signal"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280" role="img" aria-label="Streak Signal"><defs>
       <linearGradient id="space-bg" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop stop-color="#07101f"/><stop offset=".56" stop-color="#111a33"/><stop offset="1" stop-color="#0a1020"/>
       </linearGradient>
@@ -8,12 +8,12 @@
       <radialGradient id="space-teal" cx="0%" cy="100%" r="60%">
         <stop stop-color="#136c85" stop-opacity=".16"/><stop offset="1" stop-color="#101426" stop-opacity="0"/>
       </radialGradient>
-      <clipPath id="space-clip"><rect x="1" y="1" width="1118" height="294" rx="17"/></clipPath>
-    </defs><rect width="1120" height="296" rx="18" fill="#080f1b"/>
+      <clipPath id="space-clip"><rect x="1" y="1" width="1118" height="278" rx="17"/></clipPath>
+    </defs><rect width="1120" height="280" rx="18" fill="#080f1b"/>
     <g clip-path="url(#space-clip)">
-      <rect x="1" y="1" width="1118" height="294" fill="url(#space-bg)"/>
-      <rect x="1" y="1" width="1118" height="294" fill="url(#space-nebula)"/>
-      <rect x="1" y="1" width="1118" height="294" fill="url(#space-teal)"/>
+      <rect x="1" y="1" width="1118" height="278" fill="url(#space-bg)"/>
+      <rect x="1" y="1" width="1118" height="278" fill="url(#space-nebula)"/>
+      <rect x="1" y="1" width="1118" height="278" fill="url(#space-teal)"/>
 <circle cx="744" cy="12" r="1.5" fill="#d2e9ff" opacity="0.114"/>
 <circle cx="693" cy="34" r="0.6" fill="#ddc4ff" opacity="0.059"/>
 <circle cx="171" cy="50" r="1.5" fill="#d2e9ff" opacity="0.146"/>
@@ -48,7 +48,7 @@
 <circle cx="245" cy="57" r="0.9" fill="#d2e9ff" opacity="0.181"/>
 <circle cx="1097" cy="48" r="0.9" fill="#ddc4ff" opacity="0.150"/>
 <circle cx="448" cy="216" r="1.5" fill="#95c9ff" opacity="0.175"/>
-<circle cx="1111" cy="287" r="0.9" fill="#ddc4ff" opacity="0.294"/>
+<circle cx="1111" cy="158" r="1.5" fill="#ddc4ff" opacity="0.340"/>
 <circle cx="494" cy="179" r="1.5" fill="#d2e9ff" opacity="0.096"/>
 <circle cx="821" cy="154" r="0.9" fill="#ddc4ff" opacity="0.069"/>
 <circle cx="140" cy="198" r="1.5" fill="#95c9ff" opacity="0.294"/>
@@ -83,10 +83,6 @@
 <circle cx="471" cy="193" r="0.7" fill="#ddc4ff" opacity="0.158"/>
 <circle cx="295" cy="91" r="0.7" fill="#95c9ff" opacity="0.084"/>
 <circle cx="1092" cy="73" r="0.6" fill="#ddc4ff" opacity="0.173"/>
-<circle cx="525" cy="249" r="1.1" fill="#ddc4ff" opacity="0.159"/>
-<circle cx="346" cy="201" r="1.5" fill="#ddc4ff" opacity="0.075"/>
-<circle cx="254" cy="177" r="0.7" fill="#ddc4ff" opacity="0.122"/>
-<circle cx="784" cy="76" r="0.7" fill="#95c9ff" opacity="0.088"/>
-<g stroke="#69e7f1" fill="none" opacity=".12"><ellipse cx="1081" cy="124.3" rx="213" ry="103.6" transform="rotate(-26 1081 124.3)"/><ellipse cx="1100" cy="145.0" rx="291" ry="145.0" transform="rotate(-26 1100 145.0)"/></g>
-</g><rect x="1" y="1" width="1118" height="294" rx="17" fill="none" stroke="#30466e" stroke-width="1.5"/>
-      <path d="M20 27V20Q20 13 27 13H53 M1067 283H1093Q1100 283 1100 276V269" fill="none" stroke="#69e7f1" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><text x="31" y="38" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#e8f3ff" text-anchor="start">STREAK SIGNAL</text><text x="1089" y="38" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#92bcd3" text-anchor="end">ROLLING YEAR · GITHUB CALENDAR</text><path d="M374 65V258 M746 65V258" stroke="#405974"/><text x="187" y="153" font-family="Arial, sans-serif" font-size="55" font-weight="700" fill="#69e7f1" text-anchor="middle">190</text><text x="187" y="194" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#dce7f7" text-anchor="middle">Total contributions</text><text x="187" y="231" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#92bcd3" text-anchor="middle">Dec 28, 2025 – Dec 29, 2026</text><circle cx="560" cy="129" r="57" fill="none" stroke="#33495e" stroke-width="6"/><circle cx="560" cy="129" r="57" fill="none" stroke="#c79aff" stroke-width="6" stroke-dasharray="325 36" stroke-linecap="round" transform="rotate(-90 560 129)"/><text x="560" y="147" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fff0a0" text-anchor="middle">3</text><text x="560" y="213" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#f3d7ff" text-anchor="middle">Current streak</text><text x="560" y="246" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#92d9cc" text-anchor="middle">Dec 27 – Dec 29</text><text x="933" y="153" font-family="Arial, sans-serif" font-size="55" font-weight="700" fill="#c79aff" text-anchor="middle">3</text><text x="933" y="194" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#dce7f7" text-anchor="middle">Longest streak</text><text x="933" y="231" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#92bcd3" text-anchor="middle">Jun 16 – Jun 18</text><text x="560" y="278" font-family="Arial, sans-serif" font-size="12" font-weight="400" fill="#6f96b7" text-anchor="middle">DAY COUNT · UPDATED FROM THE SAME CALENDAR AS BOTH ROCKET CHARTS</text></svg>
+<g stroke="#69e7f1" fill="none" opacity=".12"><ellipse cx="1081" cy="117.6" rx="213" ry="98.0" transform="rotate(-26 1081 117.6)"/><ellipse cx="1100" cy="137.2" rx="291" ry="137.2" transform="rotate(-26 1100 137.2)"/></g>
+</g><rect x="1" y="1" width="1118" height="278" rx="17" fill="none" stroke="#30466e" stroke-width="1.5"/>
+      <path d="M20 27V20Q20 13 27 13H53 M1067 267H1093Q1100 267 1100 260V253" fill="none" stroke="#69e7f1" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><text x="31" y="38" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#e8f3ff" text-anchor="start">STREAK SIGNAL</text><text x="1089" y="38" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#92bcd3" text-anchor="end">ROLLING YEAR · GITHUB CALENDAR</text><path d="M374 65V258 M746 65V258" stroke="#405974"/><text x="187" y="153" font-family="Arial, sans-serif" font-size="55" font-weight="700" fill="#69e7f1" text-anchor="middle">193</text><text x="187" y="194" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#dce7f7" text-anchor="middle">Total contributions</text><text x="187" y="231" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#92bcd3" text-anchor="middle">Dec 28, 2025 – Dec 29, 2026</text><circle cx="560" cy="129" r="57" fill="none" stroke="#33495e" stroke-width="6"/><circle cx="560" cy="129" r="57" fill="none" stroke="#c79aff" stroke-width="6" stroke-dasharray="325 36" stroke-linecap="round" transform="rotate(-90 560 129)"/><text x="560" y="147" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="#fff0a0" text-anchor="middle">3</text><text x="560" y="213" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#f3d7ff" text-anchor="middle">Current streak</text><text x="560" y="246" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#92d9cc" text-anchor="middle">Dec 27 – Dec 29</text><text x="933" y="153" font-family="Arial, sans-serif" font-size="55" font-weight="700" fill="#c79aff" text-anchor="middle">3</text><text x="933" y="194" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#dce7f7" text-anchor="middle">Longest streak</text><text x="933" y="231" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#92bcd3" text-anchor="middle">Jun 16 – Jun 18</text></svg>
