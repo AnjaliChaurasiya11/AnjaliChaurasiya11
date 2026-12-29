@@ -43,6 +43,10 @@
   &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/compact-mission-project-train-accident.svg" width="48.5%" alt="Train Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
 </p>
 
+<p align="center">
+  <img src="./assets/space/compact-mission-project-track-defect.svg" width="48.5%" alt="Train Track Defect Detection — Computer Vision for identifying potential rail track defects to support railway inspection and safety. Repository not yet published." />
+</p>
+
 <h2>🛠️ Languages &amp; Tools</h2>
 
 <blockquote><h3>Programming Languages</h3></blockquote>
