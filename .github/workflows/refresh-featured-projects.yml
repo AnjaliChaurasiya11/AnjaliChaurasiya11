@@ -27,6 +27,15 @@ jobs:
           NS='http://www.w3.org/2000/svg'
           ET.register_namespace('',NS)
           def q(tag): return '{'+NS+'}'+tag
+          # Normalize the accident-analysis title and slug without adding unpublished projects.
+          card_config=Path('design/cards.json')
+          config_text=card_config.read_text()
+          revised_config=config_text.replace('project-train-track-accident','project-train-accident').replace('Train Track Accident Analysis','Train Accident Analysis')
+          if config_text!=revised_config: card_config.write_text(revised_config)
+          renderer_file=Path('scripts/render_mission_cards.py')
+          renderer_text=renderer_file.read_text()
+          revised_renderer=renderer_text.replace("'analytics':['Train Track','Accident Analysis']","'analytics':['Train Accident Analysis']")
+          if renderer_text!=revised_renderer: renderer_file.write_text(revised_renderer)
           render=runpy.run_path('scripts/render_mission_cards.py')['render']
           cards=json.loads(Path('design/cards.json').read_text())
           assert len(cards)==6 and all(m['kind']!='nodes' for m in cards)
@@ -86,7 +95,7 @@ jobs:
                       print('Public repository metadata unavailable:',m['file'],type(ex).__name__)
               path=Path('assets/space/compact-mission-'+m['file']+'.svg')
               path.write_text(ET.tostring(root,encoding='unicode')+'\n')
-          p=Path('README.md'); s=p.read_text()
+          p=Path('README.md'); s=p.read_text().replace('project-train-track-accident','project-train-accident').replace('Train Track Accident Analysis','Train Accident Analysis')
           s=re.sub(r'<h1 align="center">\s*<img src="\./assets/space/header\.png"[^>]*>\s*</h1>','<h1 align="center">Hi, I’m Anjali Chaurasiya 👋</h1>',s,count=1)
           s=re.sub(r'<!-- Social Links -->.*?(?=<!-- Personalized Cyberpunk Banner -->)','',s,count=1,flags=re.S)
           for m in cards:
@@ -121,7 +130,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/space/compact-mission-*.svg
+          git add README.md design/cards.json scripts/render_mission_cards.py assets/space/compact-mission-*.svg
           git diff --cached --check
           if git diff --cached --quiet; then
             echo 'Profile cards unchanged.'
