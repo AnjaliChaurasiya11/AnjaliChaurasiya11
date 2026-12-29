@@ -140,15 +140,15 @@
 <!-- GitHub Statistics: separate centered full-width cards for consistent proportions -->
 
 <p align="center">
-  <img width="92%" src="https://www.gitskins.com/api/section/stats?username=AnjaliChaurasiya11&amp;theme=github-dark&amp;mode=dark" alt="GitHub profile statistics" />
+  <img width="92%" src="./assets/live-profile-signal.svg" alt="GitHub profile statistics" />
 </p>
 
 <p align="center">
-  <img width="92%" src="https://streak-stats.demolab.com/?user=AnjaliChaurasiya11&amp;theme=nightowl&amp;hide_border=true&amp;cache_seconds=86400" alt="GitHub contribution streak" />
+  <img width="92%" src="./assets/live-streak.svg" alt="GitHub contribution streak" />
 </p>
 
 <p align="center">
-  <img width="92%" src="https://www.gitskins.com/api/section/stack?username=AnjaliChaurasiya11&amp;theme=github-dark&amp;mode=dark" alt="GitHub language distribution" />
+  <img width="92%" src="./assets/live-language-stack.svg" alt="GitHub language distribution" />
 </p>
 
 <p align="center">
@@ -168,7 +168,7 @@
   <a href="mailto:anjalichaurasiya209@gmail.com" title="Send an email"><img src="https://img.shields.io/badge/Email-Say_Hello-C14C69?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email anjalichaurasiya209@gmail.com" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="https://img.shields.io/github/followers/AnjaliChaurasiya11?style=for-the-badge&amp;logo=github&amp;label=GitHub&amp;color=6654A8" alt="GitHub followers – AnjaliChaurasiya11" /></a>
+  <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="./assets/live-followers.svg" alt="GitHub followers – AnjaliChaurasiya11" /></a>
   &nbsp;
   <a href="tel:+917879389536" title="Phone"><img src="https://img.shields.io/badge/Phone-%2B91_78793_89536-287F83?style=for-the-badge&amp;logoColor=white" alt="Phone +91 78793 89536" /></a>
 </p>
