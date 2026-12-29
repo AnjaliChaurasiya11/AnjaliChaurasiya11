@@ -25,8 +25,8 @@
 <h2>Experiences</h2>
 
 <p align="center">
-  <img src="./assets/space/animated-mission-experience-udaan.svg" width="48.5%" title="AI internship at Indian Air Force — UDAAN" alt="Indian Air Force — UDAAN — AI INTERNSHIP. Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake. Technologies: LLMs, Semantic retrieval, Multilingual speech" />
-  &nbsp; <img src="./assets/space/animated-mission-experience-railways.svg" width="48.5%" title="Computer vision internship at Indian Railways" alt="Indian Railways — Vadodara Division — COMPUTER VISION INTERNSHIP. YOLOv8x and ROI-based railway crowd congestion monitoring. Technologies: YOLOv8x, OpenCV, Real-time monitoring" />
+  <img src="./assets/space/compact-mission-experience-udaan.svg" width="48.5%" title="AI internship at Indian Air Force — UDAAN" alt="Indian Air Force — UDAAN — AI INTERNSHIP. Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake. Technologies: LLMs, Semantic retrieval, Multilingual speech" />
+  &nbsp; <img src="./assets/space/compact-mission-experience-railways.svg" width="48.5%" title="Computer vision internship at Indian Railways" alt="Indian Railways — Vadodara Division — COMPUTER VISION INTERNSHIP. YOLOv8x and ROI-based railway crowd congestion monitoring. Technologies: YOLOv8x, OpenCV, Real-time monitoring" />
 </p>
 
 <!-- Projects -->
@@ -34,13 +34,13 @@
 <h2>Featured Projects</h2>
 
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET"> <img src="./assets/space/animated-mission-project-crowdvision.svg" width="48.5%" alt="CrowdVision — P2PNet — COMPUTER VISION. Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline. Technologies: P2PNet, PyTorch, Crowd counting" /> </a>
-  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/speaker-identification"> <img src="./assets/space/animated-mission-project-voiceid.svg" width="48.5%" alt="VoiceID — Speaker Identification — SPEECH AI. Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit. Technologies: SpeechBrain, ECAPA-TDNN, Streamlit" /> </a>
+  <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET"> <img src="./assets/space/compact-mission-project-crowdvision.svg" width="48.5%" alt="CrowdVision — P2PNet — COMPUTER VISION. Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline. Technologies: P2PNet, PyTorch, Crowd counting" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/speaker-identification"> <img src="./assets/space/compact-mission-project-voiceid.svg" width="48.5%" alt="VoiceID — Speaker Identification — SPEECH AI. Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit. Technologies: SpeechBrain, ECAPA-TDNN, Streamlit" /> </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/animated-mission-project-helpdesk.svg" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
-  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/animated-mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
+  <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/compact-mission-project-helpdesk.svg" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/compact-mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
 </p>
 
 <h2>🛠️ Languages &amp; Tools</h2>
