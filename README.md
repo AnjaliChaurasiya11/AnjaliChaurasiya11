@@ -128,6 +128,10 @@
 <h2>GitHub Activity</h2>
 
 <p align="center">
+  <img src="./assets/contribution-rocket-arcade.svg" width="100%" alt="Animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />
+</p>
+
+<p align="center">
   <img src="./assets/contribution-expedition.svg?orbit=2"
        width="100%"
        alt="Animated orbital constellation of my last 12 months of actual GitHub contributions: each monthly station shows contribution count and active days; a spacecraft docks chronologically, leaves the panel, and returns continuously to the launch station. Refreshed daily." />
