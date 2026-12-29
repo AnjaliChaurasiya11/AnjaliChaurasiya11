@@ -40,7 +40,7 @@
 
 <p align="center">
   <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/compact-mission-project-helpdesk.svg" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
-  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/compact-mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/compact-mission-project-train-accident.svg" width="48.5%" alt="Train Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
 </p>
 
 <h2>🛠️ Languages &amp; Tools</h2>
