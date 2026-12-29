@@ -48,12 +48,12 @@ jobs:
           step = min(18.8, 995/max(1,weeks-1))
           colors = ['#20262e','#0e4429','#006d32','#26a641','#39d353']
           W,H = 1120,390
-          out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">', '<title id="title">Animated GitHub contribution activity — rocket shooter</title>', '<desc id="desc">Real daily GitHub contributions; an animated rocket scans active cells. Hit score is an animation only.</desc>', '<rect x="1" y="1" width="1118" height="388" rx="17" fill="#0d1117" stroke="#30363d"/><g fill="#7d8590" opacity=".48"><circle cx="22" cy="115" r="1.5"/><circle cx="41" cy="190" r="1.4"/><circle cx="29" cy="322" r="1.8"/><circle cx="1095" cy="142" r="1.5"/><circle cx="1100" cy="247" r="1.5"/><circle cx="1077" cy="337" r="1.7"/></g>']
+          out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="390" viewBox="0 0 1120 390" role="img" aria-labelledby="title desc">', '<title id="title">Stellar Arcade — daily contribution heatmap</title>', '<desc id="desc">Real daily GitHub contributions; an animated rocket scans active cells. Hit score is an animation only.</desc>', '<rect x="1" y="1" width="1118" height="388" rx="17" fill="#0d1117" stroke="#30363d"/><g fill="#7d8590" opacity=".48"><circle cx="22" cy="115" r="1.5"/><circle cx="41" cy="190" r="1.4"/><circle cx="29" cy="322" r="1.8"/><circle cx="1095" cy="142" r="1.5"/><circle cx="1100" cy="247" r="1.5"/><circle cx="1077" cy="337" r="1.7"/></g>']
           def add(v): out.append(v)
           def txt(x,y,s,size=12,color='#93a4b8',anchor='start',bold=False):
               add(f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="monospace" font-weight="{"700" if bold else "400"}" text-anchor="{anchor}">{escape(str(s))}</text>')
           add('<path d="M1 49H1119" stroke="#30466e"/><rect x="30" y="18" width="12" height="12" rx="2" fill="#52c7f0"/>')
-          txt(52,29,'CONTRIBUTION ACTIVITY',17,'#f0f6fc',bold=True)
+          txt(52,29,'STELLAR ARCADE',17,'#f0f6fc',bold=True)
           txt(1085,29,'@'+D['username'].lower(),13,anchor='end')
           txt(30,77,f"{D['total']} contributions  ·  {D['active_days']} active days",16,'#f0f6fc',bold=True)
           txt(1085,76,f"{D['from']} — {D['to']}",12,anchor='end')
@@ -110,12 +110,19 @@ jobs:
           import xml.etree.ElementTree as ET
           ET.fromstring(svg)
           Path('assets/contribution-rocket-arcade.svg').write_text(svg)
+          expedition=Path('assets/contribution-expedition.svg')
+          expedition_text=expedition.read_text().replace('CONTRIBUTION ACTIVITY','ORBITAL EXPEDITION').replace('Contribution activity — space station constellation','Orbital Expedition — monthly contribution constellation')
+          ET.fromstring(expedition_text)
+          expedition.write_text(expedition_text)
           readme=Path('README.md'); source=readme.read_text()
           anchor='<h2>GitHub Activity</h2>'
-          block='\n\n<p align="center">\n  <img src="./assets/contribution-rocket-arcade.svg" width="100%" alt="Animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />\n</p>'
-          if 'src="./assets/contribution-rocket-arcade.svg"' not in source:
+          block='\n\n<p align="center">\n  <img src="./assets/contribution-rocket-arcade.svg" width="100%" alt="Stellar Arcade — animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />\n</p>'
+          if 'src="./assets/contribution-rocket-arcade.svg' not in source:
               assert anchor in source, 'Expected GitHub Activity heading missing'
-              readme.write_text(source.replace(anchor,anchor+block,1))
+              source=source.replace(anchor,anchor+block,1)
+          source=source.replace('src="./assets/contribution-rocket-arcade.svg"','src="./assets/contribution-rocket-arcade.svg?title=stellar"').replace('src="./assets/contribution-expedition.svg?orbit=2"','src="./assets/contribution-expedition.svg?title=orbital"')
+          source=source.replace('alt="Animated rocket-shooter heatmap','alt="Stellar Arcade — animated rocket-shooter heatmap').replace('alt="Animated orbital constellation','alt="Orbital Expedition — animated orbital constellation')
+          readme.write_text(source)
           PY
       - name: Commit updated contribution assets
         run: |
