@@ -14,8 +14,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Install card renderer
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq inkscape fonts-dejavu-core
       - name: Update project sources and README
         run: |
           python - <<'PY'
@@ -40,17 +38,24 @@ jobs:
           start=s.index('<p align="center">\n  <a href="https://github.com/AnjaliChaurasiya11/AI-HELP-DESK">')
           end=s.index('<h2>🛠️ Languages',start)
           help=s[start:end].splitlines()[1].replace('/AI-HELP-DESK','/ai_help_desk_2.0')
-          new='<p align="center">\n'+help+'\n  &nbsp; <a href="'+m['link']+'"> <img src="./assets/space/mission-'+m['file']+'.png" width="48.5%" alt="'+m['title']+' — DATA SCIENCE. '+m['desc']+' Technologies: Python, SQL, Power BI" /> </a>\n</p>\n\n'
+          new='<p align="center">\n'+help+'\n  &nbsp; <a href="'+m['link']+'"> <img src="./design/space/mission-'+m['file']+'.svg" width="48.5%" alt="'+m['title']+' — DATA SCIENCE. '+m['desc']+' Technologies: Python, SQL, Power BI" /> </a>\n</p>\n\n'
           p.write_text(s[:start]+new+s[end:])
           assert len(cards)==6 and 'mission-project-trustworthy.png' not in p.read_text()
           PY
-          python scripts/render_mission_cards.py
-          test -s assets/space/mission-project-train-track-accident.png
+          python - <<'PY'
+          import json, runpy, xml.etree.ElementTree as ET
+          from pathlib import Path
+          meta=next(m for m in json.loads(Path('design/cards.json').read_text()) if m['kind']=='analytics')
+          svg=runpy.run_path('scripts/render_mission_cards.py')['render'](meta)
+          ET.fromstring(svg)
+          Path('design/space/mission-project-train-track-accident.svg').write_text(svg)
+          PY
+          test -s design/space/mission-project-train-track-accident.svg
       - name: Commit revised cards
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md design/cards.json scripts/render_mission_cards.py design/space/mission-project-train-track-accident.svg assets/space/mission-project-train-track-accident.png
+          git add README.md design/cards.json scripts/render_mission_cards.py design/space/mission-project-train-track-accident.svg
           git diff --cached --check
           git commit -m 'Update featured project cards and repository links'
           git push origin main
