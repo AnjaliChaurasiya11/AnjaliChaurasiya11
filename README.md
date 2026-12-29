@@ -55,12 +55,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11/AI-HELP-DESK"> <img src="./assets/space/mission-project-helpdesk.png" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
-  &nbsp; <img src="./assets/space/mission-project-trustworthy.png" width="48.5%" alt="Federated Learning &amp; Machine Unlearning — TRUSTWORTHY AI. Evaluated FedAvg, non-IID training, robustness against adversarial clients, and NegGrad+ on Fashion-MNIST. Technologies: FedAvg, NegGrad+, Fashion-MNIST" />
-</p>
-
-<p align="center">
-  <img src="./assets/space/mission-project-railway-analytics.png" width="48.5%" alt="Railway Accident Analysis — DATA SCIENCE. Analyzed historical railway accident data to identify severity patterns and operational risks. Technologies: Railway safety, Exploratory analysis, Risk patterns" />
+  <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/mission-project-helpdesk.png" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./design/space/mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
 </p>
 
 <h2>🛠️ Languages &amp; Tools</h2>

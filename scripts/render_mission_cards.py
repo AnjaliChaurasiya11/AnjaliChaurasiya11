@@ -121,14 +121,14 @@ def analytics(c):
     pts=[(111,167),(159,155),(204,169),(243,126),(287,143),(333,110),(378,130),(425,95),(486,109),(531,83)]
     s+=path('M'+'L'.join(f'{x} {y}' for x,y in pts),'#fff0b5',2.6)
     for x,y in pts:s+=circ(x,y,3.3,'#fff0b5','#fff0b5')
-    s+=path('M103 89V232H545',c,1.5,op=.6)
+    s+=path('M103 89V232H545',c,1.5,op=.6)+txt(545,80,'ILLUSTRATIVE',10,c,400,True,'end')
     return s
 
 ART={'flight':flight,'rail':rail,'vision':vision,'voice':voice,'chat':chat,'nodes':nodes,'analytics':analytics}
 PALETTE={'flight':('#74ccff','#15395a'),'rail':('#77e3c7','#124135'),'vision':('#6ce7ff','#123858'),'voice':('#d9b1ff','#3e215c'),'chat':('#8af0bb','#16463b'),'nodes':('#cbb3ff','#35234e'),'analytics':('#ffd18b','#55381b')}
-TITLES={'flight':['Indian Air Force','UDAAN'],'rail':['Indian Railways','Vadodara Division'],'vision':['CrowdVision — P2PNet'],'voice':['VoiceID','Speaker Identification'],'chat':['AI Help Desk'],'nodes':['Federated Learning &','Machine Unlearning'],'analytics':['Railway Accident','Analysis']}
-DESC={'flight':['Contributed to an offline multilingual AI','help desk with semantic retrieval','and voice intake.'],'rail':['YOLOv8x and ROI-based crowd','congestion monitoring for railway','station environments.'],'vision':['Co-developed head-point annotations','and a P2PNet training pipeline for','railway crowd counting.'],'voice':['Speaker recognition using ECAPA-TDNN,','embeddings, cosine similarity','and Streamlit.'],'chat':['Collaborative offline-first AI help desk','with semantic retrieval and LLM-based','ticket classification.'],'nodes':['Evaluated FedAvg, non-IID training,','adversarial-client robustness and','NegGrad+ on Fashion-MNIST.'],'analytics':['Analyzed historical railway accidents','to identify severity patterns and','operational risks.']}
-STACK={'flight':['LLMs','Semantic retrieval','Multilingual speech'],'rail':['YOLOv8x','OpenCV','Real-time monitoring'],'vision':['P2PNet','PyTorch','Crowd counting'],'voice':['SpeechBrain','ECAPA-TDNN','Streamlit'],'chat':['LLMs','Retrieval','Ticket classification'],'nodes':['FedAvg','NegGrad+','Fashion-MNIST'],'analytics':['Railway safety','EDA','Risk patterns']}
+TITLES={'flight':['Indian Air Force','UDAAN'],'rail':['Indian Railways','Vadodara Division'],'vision':['CrowdVision — P2PNet'],'voice':['VoiceID','Speaker Identification'],'chat':['AI Help Desk'],'nodes':['Federated Learning &','Machine Unlearning'],'analytics':['Train Track','Accident Analysis']}
+DESC={'flight':['Contributed to an offline multilingual AI','help desk with semantic retrieval','and voice intake.'],'rail':['YOLOv8x and ROI-based crowd','congestion monitoring for railway','station environments.'],'vision':['Co-developed head-point annotations','and a P2PNet training pipeline for','railway crowd counting.'],'voice':['Speaker recognition using ECAPA-TDNN,','embeddings, cosine similarity','and Streamlit.'],'chat':['Collaborative offline-first AI help desk','with semantic retrieval and LLM-based','ticket classification.'],'nodes':['Evaluated FedAvg, non-IID training,','adversarial-client robustness and','NegGrad+ on Fashion-MNIST.'],'analytics':['Analyzed national train accident counts,','reconciled source data, and built','interactive reporting dashboards.']}
+STACK={'flight':['LLMs','Semantic retrieval','Multilingual speech'],'rail':['YOLOv8x','OpenCV','Real-time monitoring'],'vision':['P2PNet','PyTorch','Crowd counting'],'voice':['SpeechBrain','ECAPA-TDNN','Streamlit'],'chat':['LLMs','Retrieval','Ticket classification'],'nodes':['FedAvg','NegGrad+','Fashion-MNIST'],'analytics':['Python','SQL','Power BI']}
 
 def render(meta):
     k=meta['kind'];c,base=PALETTE[k];rng=Random(k)
@@ -154,5 +154,5 @@ def main():
     def one(m):
         name='mission-'+m['file'];p=ROOT/'design/space'/f'{name}.svg';p.write_text(render(m),encoding='utf-8');subprocess.run(['inkscape',str(p),f'--export-filename={ROOT/"assets/space"/f"{name}.png"}','--export-width=1280'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     with ThreadPoolExecutor(max_workers=4) as e:list(e.map(one,cards))
-    print('Rendered seven distinct mission cards.')
+    print('Rendered six distinct mission cards.')
 if __name__=='__main__':main()

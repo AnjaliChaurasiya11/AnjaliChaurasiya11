@@ -45,24 +45,16 @@
     "label": "GENERATIVE AI  ·  COLLABORATIVE",
     "desc": "Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification.",
     "stack": "LLMs  /  Retrieval  /  Ticket classification",
-    "link": "https://github.com/AnjaliChaurasiya11/AI-HELP-DESK"
+    "link": "https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"
   },
   {
-    "file": "project-trustworthy",
-    "title": "Federated Learning & Machine Unlearning",
-    "kind": "nodes",
-    "accent": "#d0afff",
-    "label": "TRUSTWORTHY AI",
-    "desc": "Evaluated FedAvg, non-IID training, robustness against adversarial clients, and NegGrad+ on Fashion-MNIST.",
-    "stack": "FedAvg  /  NegGrad+  /  Fashion-MNIST"
-  },
-  {
-    "file": "project-railway-analytics",
-    "title": "Railway Accident Analysis",
+    "file": "project-train-track-accident",
+    "title": "Train Track Accident Analysis",
     "kind": "analytics",
     "accent": "#ffd28c",
     "label": "DATA SCIENCE",
-    "desc": "Analyzed historical railway accident data to identify severity patterns and operational risks.",
-    "stack": "Railway safety  /  Exploratory analysis  /  Risk patterns"
+    "desc": "Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards.",
+    "stack": "Python  /  SQL  /  Power BI",
+    "link": "https://github.com/AnjaliChaurasiya11/railway-safety-analytics"
   }
 ]
