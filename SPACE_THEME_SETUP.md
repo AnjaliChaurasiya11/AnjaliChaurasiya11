@@ -31,3 +31,7 @@ magick assets/space/anjali-space-lab.gif -coalesce -background '#080f1b' -alpha 
 mv chibi-optimized.gif assets/anjali-about-card.gif
 mv lab-optimized.gif assets/space/anjali-space-lab.gif
 ```
+
+## Mission cards (two-column layout)
+
+The latest README uses individually illustrated 640×518 space mission cards, exported at 2× resolution. Regenerate them from the original vector source with `python3 scripts/render_mission_cards.py` (Inkscape required). Seven separate PNG assets are included under `assets/space/mission-*.png`; pairs use 48.5% widths and the last odd project is centered. Existing verified repository links are preserved. The line and bar artwork on the railway analytics card is schematic, not a plot of measured project results.
