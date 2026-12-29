@@ -65,7 +65,7 @@ jobs:
               x=77+(delta//7)*step; y=113+(delta%7)*18
               month=(day.year,day.month)
               if month!=last_month:
-                  if last_month is None or day.day<=7: txt(round(x,2),101,day.strftime('%b'),11)
+                  if day.day==1 or (last_month is None and ((day.replace(day=1)+timedelta(days=32)).replace(day=1)-day).days>10): txt(round(x,2),101,day.strftime('%b'),11)
                   last_month=month
               count=int(r['count']); level=max(0,min(4,int(r.get('level',0))))
               if count>0 and level==0: level=1
