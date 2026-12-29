@@ -116,10 +116,7 @@ jobs:
           </p>
           <p align="center">
             <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="https://img.shields.io/github/followers/AnjaliChaurasiya11?style=for-the-badge&amp;logo=github&amp;label=GitHub&amp;color=6654A8" alt="GitHub followers – AnjaliChaurasiya11" /></a>
-            &nbsp;
-            <a href="tel:+917879389536" title="Phone"><img src="https://img.shields.io/badge/Phone-%2B91_78793_89536-287F83?style=for-the-badge&amp;logoColor=white" alt="Phone +91 78793 89536" /></a>
           </p>
-          <p align="center"><sub>anjalichaurasiya209@gmail.com · +91 78793 89536</sub></p>
           '''
               s=s[:s.index('<!-- Contact Information -->')]+contact.strip()+'\n'
           assert 'ai_help_desk_2.0' in s and 'railway-safety-analytics' in s and 'mission-project-trustworthy' not in s
