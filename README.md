@@ -1,23 +1,7 @@
-<h1 align="center">
-  <img src="./assets/space/header.png" width="100%" alt="Anjali Chaurasiya — AI &amp; Data Science Undergraduate | Machine Learning, Computer Vision and Generative AI" />
-</h1>
+<h1 align="center">Hi, I’m Anjali Chaurasiya 👋</h1>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=24&duration=2800&pause=1200&color=69D9F1&center=true&vCenter=true&width=780&height=55&lines=AI+%26+Data+Science+Undergraduate%3BMachine+Learning+%26+Computer+Vision%3BGenerative+AI+%26+Trustworthy+AI%3BBuilding+AI+for+Real-World+Impact" alt="Animated introduction" />
-</p>
-
-<!-- Social Links -->
-
-<p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11">
-    <img src="https://img.shields.io/badge/GitHub-AnjaliChaurasiya11-152847?style=flat-square&logo=github&logoColor=76E5FF" alt="GitHub" />
-  </a>
-  <a href="https://www.linkedin.com/in/anjali-gsv/">
-    <img src="https://img.shields.io/badge/LinkedIn-Anjali_Chaurasiya-152847?style=flat-square&logo=linkedin&logoColor=76E5FF" alt="LinkedIn" />
-  </a>
-  <a href="mailto:anjalichaurasiya209@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact_Me-152847?style=flat-square&logo=gmail&logoColor=76E5FF" alt="Email" />
-  </a>
 </p>
 
 <!-- Personalized Cyberpunk Banner -->
@@ -41,8 +25,8 @@
 <h2>Experiences</h2>
 
 <p align="center">
-  <img src="./assets/space/mission-experience-udaan.png" width="48.5%" alt="Indian Air Force — UDAAN — AI INTERNSHIP. Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake. Technologies: LLMs, Semantic retrieval, Multilingual speech" />
-  &nbsp; <img src="./assets/space/mission-experience-railways.png" width="48.5%" alt="Indian Railways — Vadodara Division — COMPUTER VISION INTERNSHIP. YOLOv8x and ROI-based railway crowd congestion monitoring. Technologies: YOLOv8x, OpenCV, Real-time monitoring" />
+  <img src="./assets/space/animated-mission-experience-udaan.svg" width="48.5%" title="AI internship at Indian Air Force — UDAAN" alt="Indian Air Force — UDAAN — AI INTERNSHIP. Contributed to an offline, multilingual AI help desk with semantic retrieval and voice intake. Technologies: LLMs, Semantic retrieval, Multilingual speech" />
+  &nbsp; <img src="./assets/space/animated-mission-experience-railways.svg" width="48.5%" title="Computer vision internship at Indian Railways" alt="Indian Railways — Vadodara Division — COMPUTER VISION INTERNSHIP. YOLOv8x and ROI-based railway crowd congestion monitoring. Technologies: YOLOv8x, OpenCV, Real-time monitoring" />
 </p>
 
 <!-- Projects -->
@@ -50,13 +34,13 @@
 <h2>Featured Projects</h2>
 
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET"> <img src="./assets/space/mission-project-crowdvision.png" width="48.5%" alt="CrowdVision — P2PNet — COMPUTER VISION. Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline. Technologies: P2PNet, PyTorch, Crowd counting" /> </a>
-  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/speaker-identification"> <img src="./assets/space/mission-project-voiceid.png" width="48.5%" alt="VoiceID — Speaker Identification — SPEECH AI. Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit. Technologies: SpeechBrain, ECAPA-TDNN, Streamlit" /> </a>
+  <a href="https://github.com/AnjaliChaurasiya11/CrowdVision-p2PNET"> <img src="./assets/space/animated-mission-project-crowdvision.svg" width="48.5%" alt="CrowdVision — P2PNet — COMPUTER VISION. Deep learning-based railway crowd counting and analysis. Co-developed a head-point annotation and P2PNet training pipeline. Technologies: P2PNet, PyTorch, Crowd counting" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/speaker-identification"> <img src="./assets/space/animated-mission-project-voiceid.svg" width="48.5%" alt="VoiceID — Speaker Identification — SPEECH AI. Speaker recognition using SpeechBrain ECAPA-TDNN, embeddings, cosine similarity, and Streamlit. Technologies: SpeechBrain, ECAPA-TDNN, Streamlit" /> </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/mission-project-helpdesk.png" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
-  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./design/space/mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
+  <a href="https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0"> <img src="./assets/space/animated-mission-project-helpdesk.svg" width="48.5%" alt="AI Help Desk — GENERATIVE AI · COLLABORATIVE. Contributed to an offline-first multilingual AI help desk using semantic retrieval and LLM-based ticket classification. Technologies: LLMs, Retrieval, Ticket classification" /> </a>
+  &nbsp; <a href="https://github.com/AnjaliChaurasiya11/railway-safety-analytics"> <img src="./assets/space/animated-mission-project-train-track-accident.svg" width="48.5%" alt="Train Track Accident Analysis — DATA SCIENCE. Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards. Technologies: Python, SQL, Power BI" /> </a>
 </p>
 
 <h2>🛠️ Languages &amp; Tools</h2>
@@ -165,33 +149,19 @@
   </strong>
 </p>
 
-<!-- Contact Information -->
+<!-- Contact hub -->
 
 <h2>Connect with Me</h2>
 
-<ul>
-  <li>
-    <strong>LinkedIn:</strong>
-    <a href="https://www.linkedin.com/in/anjali-gsv/">
-      Anjali Chaurasiya
-    </a>
-  </li>
-  <li>
-    <strong>Email:</strong>
-    <a href="mailto:anjalichaurasiya209@gmail.com">
-      anjalichaurasiya209@gmail.com
-    </a>
-  </li>
-  <li>
-    <strong>Phone:</strong>
-    <a href="tel:+917879389536">
-      +91 78793 89536
-    </a>
-  </li>
-  <li>
-    <strong>GitHub:</strong>
-    <a href="https://github.com/AnjaliChaurasiya11">
-      AnjaliChaurasiya11
-    </a>
-  </li>
-</ul>
+<p align="center"><strong>Let's build something meaningful.</strong></p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/anjali-gsv/" title="Connect professionally on LinkedIn"><img src="https://img.shields.io/badge/LinkedIn-Anjali_Chaurasiya-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn – Anjali Chaurasiya" /></a>
+  &nbsp;
+  <a href="mailto:anjalichaurasiya209@gmail.com" title="Send an email"><img src="https://img.shields.io/badge/Email-Say_Hello-C14C69?style=for-the-badge&amp;logo=gmail&amp;logoColor=white" alt="Email anjalichaurasiya209@gmail.com" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/AnjaliChaurasiya11" title="Explore repositories and follow on GitHub"><img src="https://img.shields.io/github/followers/AnjaliChaurasiya11?style=for-the-badge&amp;logo=github&amp;label=GitHub&amp;color=6654A8" alt="GitHub followers – AnjaliChaurasiya11" /></a>
+  &nbsp;
+  <a href="tel:+917879389536" title="Phone"><img src="https://img.shields.io/badge/Phone-%2B91_78793_89536-287F83?style=for-the-badge&amp;logoColor=white" alt="Phone +91 78793 89536" /></a>
+</p>
+<p align="center"><sub>anjalichaurasiya209@gmail.com · +91 78793 89536</sub></p>
