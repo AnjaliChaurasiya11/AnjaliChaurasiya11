@@ -128,11 +128,11 @@
 <h2>GitHub Activity</h2>
 
 <p align="center">
-  <img src="./assets/contribution-rocket-arcade.svg?title=stellar" width="100%" alt="Stellar Arcade — animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />
+  <img src="./assets/stellar-arcade.svg" width="100%" alt="Stellar Arcade — animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />
 </p>
 
 <p align="center">
-  <img src="./assets/contribution-expedition.svg?title=orbital"
+  <img src="./assets/orbital-expedition.svg"
        width="100%"
        alt="Orbital Expedition — animated orbital constellation of my last 12 months of actual GitHub contributions: each monthly station shows contribution count and active days; a spacecraft docks chronologically, leaves the panel, and returns continuously to the launch station. Refreshed daily." />
 </p>
