@@ -1,0 +1,56 @@
+name: Refresh featured projects
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-featured-projects.yml']
+permissions:
+  contents: write
+concurrency:
+  group: contribution-shooter
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install card renderer
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq inkscape fonts-dejavu-core
+      - name: Update project sources and README
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('design/cards.json')
+          cards=json.loads(p.read_text())
+          assert len(cards)==7
+          cards=[m for m in cards if m['kind']!='nodes']
+          next(m for m in cards if m['kind']=='chat')['link']='https://github.com/AnjaliChaurasiya11/ai_help_desk_2.0'
+          m=next(m for m in cards if m['kind']=='analytics')
+          m.update(file='project-train-track-accident',title='Train Track Accident Analysis',desc='Analyzed national train accident counts, reconciled source data, and built interactive reporting dashboards.',stack='Python  /  SQL  /  Power BI',link='https://github.com/AnjaliChaurasiya11/railway-safety-analytics')
+          p.write_text(json.dumps(cards,ensure_ascii=False,indent=2)+'\n')
+          p=Path('scripts/render_mission_cards.py')
+          s=p.read_text()
+          changes={"'analytics':['Railway Accident','Analysis']":"'analytics':['Train Track','Accident Analysis']", "'analytics':['Analyzed historical railway accidents','to identify severity patterns and','operational risks.']":"'analytics':['Analyzed national train accident counts,','reconciled source data, and built','interactive reporting dashboards.']", "'analytics':['Railway safety','EDA','Risk patterns']":"'analytics':['Python','SQL','Power BI']", 'Rendered seven distinct mission cards.':'Rendered six distinct mission cards.', "s+=path('M103 89V232H545',c,1.5,op=.6)":"s+=path('M103 89V232H545',c,1.5,op=.6)+txt(545,80,'ILLUSTRATIVE',10,c,400,True,'end')"}
+          for a,b in changes.items():
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          p.write_text(s)
+          p=Path('README.md'); s=p.read_text()
+          start=s.index('<p align="center">\n  <a href="https://github.com/AnjaliChaurasiya11/AI-HELP-DESK">')
+          end=s.index('<h2>🛠️ Languages',start)
+          help=s[start:end].splitlines()[1].replace('/AI-HELP-DESK','/ai_help_desk_2.0')
+          new='<p align="center">\n'+help+'\n  &nbsp; <a href="'+m['link']+'"> <img src="./assets/space/mission-'+m['file']+'.png" width="48.5%" alt="'+m['title']+' — DATA SCIENCE. '+m['desc']+' Technologies: Python, SQL, Power BI" /> </a>\n</p>\n\n'
+          p.write_text(s[:start]+new+s[end:])
+          assert len(cards)==6 and 'mission-project-trustworthy.png' not in p.read_text()
+          PY
+          python scripts/render_mission_cards.py
+          test -s assets/space/mission-project-train-track-accident.png
+      - name: Commit revised cards
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md design/cards.json scripts/render_mission_cards.py design/space/mission-project-train-track-accident.svg assets/space/mission-project-train-track-accident.png
+          git diff --cached --check
+          git commit -m 'Update featured project cards and repository links'
+          git push origin main
