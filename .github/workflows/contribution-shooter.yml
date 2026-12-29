@@ -110,25 +110,28 @@ jobs:
           import xml.etree.ElementTree as ET
           ET.fromstring(svg)
           Path('assets/contribution-rocket-arcade.svg').write_text(svg)
+          Path('assets/stellar-arcade.svg').write_text(svg)
           expedition=Path('assets/contribution-expedition.svg')
           expedition_text=expedition.read_text().replace('CONTRIBUTION ACTIVITY','ORBITAL EXPEDITION').replace('Contribution activity — space station constellation','Orbital Expedition — monthly contribution constellation')
           ET.fromstring(expedition_text)
           expedition.write_text(expedition_text)
+          Path('assets/orbital-expedition.svg').write_text(expedition_text)
           readme=Path('README.md'); source=readme.read_text()
           anchor='<h2>GitHub Activity</h2>'
           block='\n\n<p align="center">\n  <img src="./assets/contribution-rocket-arcade.svg" width="100%" alt="Stellar Arcade — animated rocket-shooter heatmap of actual GitHub contributions during the last year. Daily calendar and hit animation refreshed by GitHub Actions." />\n</p>'
-          if 'src="./assets/contribution-rocket-arcade.svg' not in source:
+          if 'src="./assets/contribution-rocket-arcade.svg' not in source and 'src="./assets/stellar-arcade.svg' not in source:
               assert anchor in source, 'Expected GitHub Activity heading missing'
               source=source.replace(anchor,anchor+block,1)
           source=source.replace('src="./assets/contribution-rocket-arcade.svg"','src="./assets/contribution-rocket-arcade.svg?title=stellar"').replace('src="./assets/contribution-expedition.svg?orbit=2"','src="./assets/contribution-expedition.svg?title=orbital"')
           source=source.replace('alt="Animated rocket-shooter heatmap','alt="Stellar Arcade — animated rocket-shooter heatmap').replace('alt="Animated orbital constellation','alt="Orbital Expedition — animated orbital constellation')
+          source=source.replace('src="./assets/contribution-rocket-arcade.svg?title=stellar"','src="./assets/stellar-arcade.svg"').replace('src="./assets/contribution-expedition.svg?title=orbital"','src="./assets/orbital-expedition.svg"')
           readme.write_text(source)
           PY
       - name: Commit updated contribution assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/contribution-expedition.svg assets/contribution-rocket-arcade.svg assets/contributions.json README.md
+          git add assets/contribution-expedition.svg assets/contribution-rocket-arcade.svg assets/stellar-arcade.svg assets/orbital-expedition.svg assets/contributions.json README.md
           if git diff --cached --quiet; then
             echo 'Calendar unchanged.'
           else
