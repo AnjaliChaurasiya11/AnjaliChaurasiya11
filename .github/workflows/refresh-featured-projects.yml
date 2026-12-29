@@ -33,9 +33,45 @@ jobs:
           for i,m in enumerate(cards):
               root=ET.fromstring(render(m))
               art=next(g for g in root.iter(q('g')) if g.get('clip-path')=='url(#art)')
+              # Compact illustration and expanded, readable typography.
+              card=next(g for g in root.iter(q('g')) if g.get('clip-path')=='url(#card)')
+              clip=next(e for e in root.iter(q('clipPath')) if e.get('id')=='art')
+              clip.find(q('rect')).set('height','145')
+              original=list(art)
+              inner=ET.SubElement(art,q('g'),{'transform':'translate(102 10) scale(.68)'})
+              for child in original:
+                  art.remove(child)
+                  inner.append(child)
+              for el in root.iter(q('text')):
+                  font=el.get('font-family','')
+                  el.set('font-family','Consolas, DejaVu Sans Mono, monospace' if 'Mono' in font else 'Arial, Helvetica, DejaVu Sans, sans-serif')
+              titles=[el for el in card.findall(q('text')) if el.get('y') in ('299','331')]
+              descriptions=[el for el in card.findall(q('text')) if el.get('y') in ('367','393','419')]
+              for el in list(card):
+                  y=el.get('y','')
+                  if el.tag==q('rect') and y=='0' and el.get('height')=='270': el.set('height','201')
+                  if el.tag==q('ellipse') and el.get('fill')=='url(#halo)': el.set('cy','110'); el.set('ry','110')
+                  if el.tag==q('circle') and float(el.get('cy','0'))>195: card.remove(el)
+                  if el.tag==q('path') and el.get('d')=='M25 263H615': el.set('d','M25 199H615')
+                  if el.tag==q('rect') and y=='264': el.set('y','200'); el.set('height','318')
+                  if el.tag==q('text') and y=='35': el.set('font-size','18')
+                  if el.tag==q('text') and y=='503': el.set('font-size','17')
+              for j,el in enumerate(titles):
+                  el.set('y',str(238+j*39)); el.set('font-size','36' if len(el.text or '')<25 else '33')
+              for j,el in enumerate(descriptions):
+                  el.set('y',str((300 if len(titles)==1 else 329)+j*32)); el.set('font-size','25')
+              tags=[el for el in card.findall(q('text')) if el.get('y')=='458']
+              boxes=[el for el in card.findall(q('rect')) if el.get('y')=='439']
+              x=27
+              for box,tag in zip(boxes,tags):
+                  width=18+len(tag.text or '')*10.2
+                  box.set('x',str(x)); box.set('y','433'); box.set('width',str(width)); box.set('height','32')
+                  tag.set('x',str(x+9)); tag.set('y','455'); tag.set('font-size','17')
+                  x+=width+9
+              assert x<640, 'Technology tags exceed card width'
               ET.SubElement(art,q('animateTransform'),{'attributeName':'transform','type':'translate','values':'0 0;0 -4;0 0;0 4;0 0','dur':str(6.5+i*.7)+'s','repeatCount':'indefinite','calcMode':'spline','keyTimes':'0;0.25;0.5;0.75;1','keySplines':'.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1'})
               sweep=ET.SubElement(art,q('rect'),{'x':'24','y':'48','width':'592','height':'1.5','fill':m['accent'],'opacity':'.12'})
-              ET.SubElement(sweep,q('animate'),{'attributeName':'y','values':'48;257;48','dur':str(9+i*.8)+'s','repeatCount':'indefinite'})
+              ET.SubElement(sweep,q('animate'),{'attributeName':'y','values':'48;185;48','dur':str(9+i*.8)+'s','repeatCount':'indefinite'})
               dot=ET.SubElement(root,q('circle'),{'cx':'612','cy':'21','r':'3','fill':m['accent'],'opacity':'.72'})
               ET.SubElement(dot,q('animate'),{'attributeName':'opacity','values':'.45;1;.45','dur':'3.6s','repeatCount':'indefinite'})
               if m.get('link'):
@@ -45,17 +81,17 @@ jobs:
                       with urllib.request.urlopen(req,timeout=12) as r: repo=json.load(r)
                       if not repo.get('private'):
                           label='★ '+str(repo['stargazers_count'])+'  ·  '+repo['pushed_at'][:10]
-                          ET.SubElement(root,q('text'),{'x':'610','y':'254','font-family':'DejaVu Sans Mono,monospace','font-size':'12','text-anchor':'end','fill':m['accent']}).text=label
+                          ET.SubElement(root,q('text'),{'x':'600','y':'35','font-family':'Consolas, DejaVu Sans Mono, monospace','font-size':'13','text-anchor':'end','fill':m['accent']}).text=label
                   except Exception as ex:
                       print('Public repository metadata unavailable:',m['file'],type(ex).__name__)
-              path=Path('assets/space/animated-mission-'+m['file']+'.svg')
+              path=Path('assets/space/compact-mission-'+m['file']+'.svg')
               path.write_text(ET.tostring(root,encoding='unicode')+'\n')
           p=Path('README.md'); s=p.read_text()
           s=re.sub(r'<h1 align="center">\s*<img src="\./assets/space/header\.png"[^>]*>\s*</h1>','<h1 align="center">Hi, I’m Anjali Chaurasiya 👋</h1>',s,count=1)
           s=re.sub(r'<!-- Social Links -->.*?(?=<!-- Personalized Cyberpunk Banner -->)','',s,count=1,flags=re.S)
           for m in cards:
               name='mission-'+m['file']
-              s=s.replace('./assets/space/'+name+'.png','./assets/space/animated-'+name+'.svg').replace('./design/space/'+name+'.svg','./assets/space/animated-'+name+'.svg')
+              s=s.replace('./assets/space/'+name+'.png','./assets/space/animated-'+name+'.svg').replace('./design/space/'+name+'.svg','./assets/space/animated-'+name+'.svg').replace('./assets/space/animated-'+name+'.svg','./assets/space/compact-'+name+'.svg')
           s=s.replace('width="48.5%" alt="Indian Air Force','width="48.5%" title="AI internship at Indian Air Force — UDAAN" alt="Indian Air Force') if 'title="AI internship at Indian Air Force' not in s else s
           s=s.replace('width="48.5%" alt="Indian Railways','width="48.5%" title="Computer vision internship at Indian Railways" alt="Indian Railways') if 'title="Computer vision internship at Indian Railways' not in s else s
           if '<!-- Contact Information -->' in s and '<!-- Contact hub -->' not in s:
@@ -78,18 +114,18 @@ jobs:
           '''
               s=s[:s.index('<!-- Contact Information -->')]+contact.strip()+'\n'
           assert 'ai_help_desk_2.0' in s and 'railway-safety-analytics' in s and 'mission-project-trustworthy' not in s
-          assert s.count('assets/space/animated-mission-')==6
+          assert s.count('assets/space/compact-mission-')==6
           p.write_text(s)
           PY
       - name: Publish refreshed profile assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/space/animated-mission-*.svg
+          git add README.md assets/space/compact-mission-*.svg
           git diff --cached --check
           if git diff --cached --quiet; then
             echo 'Profile cards unchanged.'
           else
-            git commit -m 'Refresh animated profile cards and live repository signals'
+            git commit -m 'Refresh compact animated portfolio cards and repository signals'
             git push origin main
           fi
